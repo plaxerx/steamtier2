@@ -1,0 +1,16 @@
+# Claude Code local files
+.claude/
+CLAUDE.md
+
+# Vercel CLI link + local env (the app needs no env vars; keys live in the browser)
+.vercel
+.env*
+
+# leftovers from the old Next.js / Cloudflare prototype, if they ever come back
+node_modules/
+dist/
+.wrangler/
+.next/
+*.log
+
+.DS_Store

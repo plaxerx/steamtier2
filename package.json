@@ -1,0 +1,14 @@
+{
+  "name": "tier2-steam",
+  "private": true,
+  "type": "module",
+  "description": "Tier2 for Steam: skip the hype. Single-file client app plus one read-only Steam proxy function.",
+  "license": "GPL-3.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}
