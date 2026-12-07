@@ -75,18 +75,18 @@
   li.tr .meta2{font-size:11px;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   li.tr .meta2 .off{color:var(--good);font-style:normal;font-weight:700}
   li.tr .why{font-size:11px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  li.tr .pc{width:82px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+  li.tr .pc{width:118px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);line-height:1.35}
+  li.tr .pc span{display:block;white-space:nowrap}
+  li.tr .pc .pk{font-size:11px;opacity:.8}
   li.tr .art{width:92px;height:35px;border-radius:5px;object-fit:cover;flex-shrink:0;background:var(--panel-2);display:inline-block}
   li.tr .rowacts{display:flex;align-items:center;gap:8px;flex-shrink:0}
   li.tr .btn-play{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;font-size:13px;font-weight:700;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#04131f;cursor:pointer;white-space:nowrap;text-decoration:none;min-width:76px}
   li.tr .btn-play.store{background:transparent;color:var(--accent)}
   li.tr .btn-play .ico{font-size:10px}
   li.tr .btn-play:hover{filter:brightness(1.1)}
-  li.tr .tog{min-width:78px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;white-space:nowrap}
+  li.tr .tog{min-width:104px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;white-space:nowrap}
   li.tr .tog.on{border-color:var(--good);color:var(--good)}
   li.tr .tog:hover{filter:brightness(1.15)}
-  li.tr.excluded .meta, li.tr.excluded .art{opacity:.4}
-  li.tr.excluded{background:transparent}
   @media(max-width:600px){
     .wrap{padding:14px 12px calc(72px + env(safe-area-inset-bottom))}
     header.top{flex-wrap:wrap;gap:8px;padding:6px 0 12px}
@@ -105,7 +105,7 @@
     .row>*{min-width:120px}
     li.tr .pc{display:none}
     li.tr .btn-play{min-width:0;padding:9px 10px}
-    li.tr .tog{min-width:62px;padding:8px 8px;font-size:11px}
+    li.tr .tog{min-width:84px;padding:8px 8px;font-size:11px}
     li.tr .art{width:64px;height:30px}
     li.tr{padding:8px 8px}
     .listpick{max-height:44vh}
@@ -127,6 +127,7 @@
   .listpick .it .meta{flex:1;min-width:0}
   .listpick .it .title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .listpick .it .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .listpick .hd{padding:6px 12px;font-size:12px;font-weight:700;color:var(--muted);background:var(--panel-2);border-bottom:1px solid var(--line)}
   .listpick .it .plimg{width:64px;height:24px;border-radius:4px;object-fit:cover;flex-shrink:0}
   .chip .seedimg{width:34px;height:14px;border-radius:3px;object-fit:cover;vertical-align:middle;margin-right:6px}
   .freshness{display:flex;align-items:center;gap:14px}
@@ -164,7 +165,7 @@
     <div class="brand">Tier<b>2</b> Games <span class="pill" id="build" style="font-weight:600">build…</span></div>
     <div style="display:flex;gap:8px;align-items:center">
       <button class="btn-ghost btn-sm" id="btn-help">Help</button>
-      <button class="btn-ghost btn-sm" id="btn-inv">Inventory (0)</button>
+      <button class="btn-ghost btn-sm" id="btn-inv">Wish List (0)</button>
       <button class="btn-ghost btn-sm" id="btn-keys">Keys</button>
       <div id="who" class="pill">no library</div>
     </div>
@@ -175,7 +176,7 @@
     <button class="btn-ghost btn-sm hclose" id="btn-help-close">Close</button>
     <label class="lbl">Tier2 Games — Setup & Guide</label>
 
-    <p>Tier2 Games finds the games just below the obvious picks. It ranks a developer, a genre, a decade, or your own taste by how many people actually reviewed each game, then rebuilds it from the tier under the hits, checked against the library you already own and play.</p>
+    <p>Tier2 Games finds the games just below the obvious picks. It ranks a genre, a decade, or your own taste by how many people actually reviewed each game, then rebuilds it from the tier under the hits, checked against the library you already own and play.</p>
 
     <h3>First-time setup (3 minutes)</h3>
     <ol>
@@ -184,7 +185,7 @@
       <li>Click <b>Connect Steam</b>. Tier2 reads your owned games and playtime.</li>
       <li>Pick a tab and start digging.</li>
     </ol>
-    <p>Developer, Discover and Mix work without a key: use <b>Browse without a library</b> on the first screen. Library and Sommelier need your library.</p>
+    <p>Discover and Genre work without a key: use <b>Browse without a library</b> on the first screen. Library and Sommelier need your library.</p>
 
     <h3>Get a Steam Web API key</h3>
     <ol>
@@ -202,19 +203,21 @@
 
     <h3>The tabs</h3>
     <ul>
-      <li><b>Developer</b> — type a developer, publisher or one of their games, pick the studio, then choose Tiers (deeper cuts below their hits), Skip-Take (skip the top X, take the next Y), or Full Catalog. Games are ranked by review count across all languages.</li>
       <li><b>Discover</b> — add a few games you love and set how obscure you want it. Tier2 reads Steam's own "More like this" lists for each one and returns lesser-known games, grouped by the seed they came from.</li>
-      <li><b>Mix</b> — type a genre or tag and optionally a decade (<code>2010s metroidvania</code>, <code>90s strategy</code>, <code>cozy farming</code>), or pick a tag from the list. Tier2 matches your words to Steam's real tags, fixes small typos (rougelike → Roguelike), skips the top hits and gives you the next batch.</li>
-      <li><b>Sommelier</b> — learns your taste from your playtime (and your Cellar), then pours 10 games you don't own. Keep the ones you like with ✓ and Add to Cellar; the Cellar sharpens future pours. Poured games won't repeat; "reset tasting memory" starts fresh.</li>
-      <li><b>Library</b> — analyzes the games you own: your heavy rotation, a backlog ranked by how well each unplayed game fits what you actually play, deeper cuts from the developers you play most, and similar games you don't own yet.</li>
-      <li><b>Inventory</b> (top bar) — stage games from any tab into one list. It's saved in this browser until you <b>Clear all</b>. Copy it as text or download a CSV.</li>
+      <li><b>Genre</b> — type a genre or tag and optionally a decade (<code>2010s metroidvania</code>, <code>90s strategy</code>, <code>cozy farming</code>), or pick a tag from the list. Tier2 matches your words to Steam's real tags, fixes small typos (rougelike → Roguelike), skips the top hits and gives you the next batch.</li>
+      <li><b>Sommelier</b> — learns your taste from your playtime and your Wish List, then pours 10 games you don't own. Poured games won't repeat; "reset tasting memory" starts fresh.</li>
+      <li><b>Library</b> — analyzes the games you own. <b>Backlog worth a real try</b> is the barely played games that best fit what you actually play; you choose how many hours counts as barely played and how many to recommend. <b>Recommended new games</b> are games you don't own: restricted to the developers you play most, to the publishers you play most, or with no restriction (anything similar to what you play).</li>
+      <li><b>Wish List</b> (top bar) — your Steam wishlist plus the games you pick here with <b>＋ Wish List</b>. See below for how picks reach Steam.</li>
     </ul>
 
     <h3>Result rows</h3>
-    <p><span class="sym">▶ Play</span> launches a game you own in the Steam app; <span class="sym">Store</span> opens the store page for one you don't. <span class="sym">✓ Keep</span> / <span class="sym">＋ Add</span> chooses what your selection is — tap a removed hit's ＋ to keep it, or ✓ to drop a game. Every section has <b>Keep all</b> / <b>Drop all</b>, and <b>Keep everything</b> / <b>Drop everything</b> flips every row at once. Long lists collapse behind <b>Show all</b>; collapsed rows still count. The buttons below the list act on your selection: <b>Pick one for me</b> rolls a random game from it, <b>Export</b> copies it or saves a CSV, and <b>Add to Inventory</b> stages it.</p>
+    <p><span class="sym">▶ Play</span> launches a game you own in the Steam app; <span class="sym">Store Page</span> opens the store page for one you don't, and <span class="sym">＋ Wish List</span> picks it for your Wish List. On the right, each row shows its review count (all languages) and, under it, the most players it ever had at one time. Every section is sorted by review count, then by that peak. Long lists collapse behind <b>Show all</b>.</p>
+
+    <h3>Wish List and Steam</h3>
+    <p>Tier2 reads your Steam wishlist when your library loads and merges it with your picks. Steam doesn't let a Web API key add to a wishlist — only the Steam store can, while you're signed in — so a pick waits under <b>Not on Steam yet</b>. Click <b>Add on Steam</b>, press Steam's own <b>Add to your wishlist</b> button, then <b>Refresh from Steam</b>: the game moves to the Steam side of the list. Tier2 never removes anything from your Steam wishlist. Peak players come from SteamCharts, which has tracked Steam since mid-2012; games it doesn't track show "no peak data".</p>
 
     <h3>Filters (top of the app)</h3>
-    <p>Hide games you already own, Early Access, free-to-play and adult-only games; set a minimum share of positive reviews and a price cap; set a release-year range and exclude specific years or ranges (<code>2007, 2016-2018</code>); blacklist developers or publishers (<b>Verify on Steam</b> checks each name) and tags (<code>Horror, Souls-like</code>). Filters apply to every result on every tab. The blacklists are saved in this browser.</p>
+    <p>Hide games you already own or already wishlisted on Steam, Early Access, free-to-play and adult-only games; set a minimum share of positive reviews and a price cap; set a release-year range and exclude specific years or ranges (<code>2007, 2016-2018</code>); blacklist developers or publishers (<b>Verify on Steam</b> checks each name) and tags (<code>Horror, Souls-like</code>). Filters apply to every result on every tab. The blacklists are saved in this browser.</p>
 
     <h3>Troubleshooting</h3>
     <ul>
@@ -227,14 +230,14 @@
     </ul>
 
     <h3>Privacy</h3>
-    <p>Your key, profile, filters, Inventory and Cellar live only in this browser's localStorage. The key is sent with each library request to this site's small proxy, which forwards it to Steam and stores nothing.</p>
+    <p>Your key, profile, filters and Wish List picks live only in this browser's localStorage. The key is sent with each library request to this site's small proxy, which forwards it to Steam and stores nothing.</p>
   </div>
 
   <!-- ============ SETUP / LANDING ============ -->
   <section id="view-landing">
     <div class="hero">
       <h1>Skip the Hype</h1>
-      <p>Find the games hiding just below the obvious picks. Tier2 ranks a developer, a genre or your own taste by how many people actually played and reviewed each game, then checks it against the library you already own.</p>
+      <p>Find the games hiding just below the obvious picks. Tier2 ranks a genre, a decade or your own taste by how many people actually played and reviewed each game, then checks it against the library you already own.</p>
       <button class="btn-primary" id="btn-connect">Connect Steam</button>
       <div style="margin-top:8px"><button class="linkbtn" id="btn-guest">Browse without a library</button></div>
     </div>
@@ -264,14 +267,13 @@
   <!-- ============ APP ============ -->
   <section id="view-app" class="hide">
     <div class="card hide" id="inventory-panel">
-      <label class="lbl">Inventory — staged games <span class="muted">(saved in this browser until you Clear all)</span></label>
-      <div id="inv-list" class="listpick" style="max-height:260px"><div class="it muted">Empty. Use "Add to Inventory" on any result.</div></div>
+      <label class="lbl">Wish List <span class="muted" id="inv-summary"></span></label>
+      <div id="inv-list" class="listpick" style="max-height:340px"></div>
       <div class="row" style="margin-top:10px">
-        <input id="inv-name" placeholder="List name" style="flex:2" />
-        <button class="btn-primary btn-sm" id="btn-inv-copy" style="flex:1">Copy List</button>
-        <button class="btn-ghost btn-sm" id="btn-inv-csv" style="flex:1">Download CSV</button>
-        <button class="btn-ghost btn-sm" id="btn-inv-clear" style="flex:1">Clear all</button>
+        <button class="btn-primary btn-sm" id="btn-inv-refresh" style="flex:1">Refresh from Steam</button>
+        <button class="btn-ghost btn-sm" id="btn-inv-clear" style="flex:1">Clear my picks</button>
       </div>
+      <div class="small muted" style="margin-top:8px">Tier2 can read your Steam wishlist but Steam only lets its own store add to it. For each pick, open <b>Add on Steam</b>, press Steam's <b>Add to your wishlist</b>, then <b>Refresh from Steam</b>. Nothing here removes a game from your Steam wishlist.</div>
       <div id="inv-msg" style="margin-top:8px"></div>
     </div>
     <div class="card hide" id="settings-panel">
@@ -292,18 +294,18 @@
     </div>
 
     <div class="tabs">
-      <div class="tab active" data-mode="dev">Developer</div>
-      <div class="tab" data-mode="discover">Discover</div>
-      <div class="tab" data-mode="mix">Mix</div>
+      <div class="tab active" data-mode="discover">Discover</div>
+      <div class="tab" data-mode="mix">Genre</div>
       <div class="tab" data-mode="somm">Sommelier</div>
       <div class="tab" data-mode="library">Library</div>
     </div>
 
     <!-- Filters: set them BEFORE you run — collapsed so they stay out of the way -->
     <details class="card" id="filters-card" style="margin-top:0">
-      <summary style="cursor:pointer;font-weight:700;font-size:14px">Filters <span class="muted small" id="filters-summary">· owned, adult-only excluded</span></summary>
+      <summary style="cursor:pointer;font-weight:700;font-size:14px">Filters <span class="muted small" id="filters-summary">· owned, wishlisted, adult-only excluded</span></summary>
       <div class="grid2" style="margin-top:12px">
         <label class="chk"><input type="checkbox" id="f-owned" checked> Hide games I already own</label>
+        <label class="chk"><input type="checkbox" id="f-wish" checked> Hide games on my Steam wishlist</label>
         <label class="chk"><input type="checkbox" id="f-early"> Exclude Early Access</label>
         <label class="chk"><input type="checkbox" id="f-f2p"> Exclude free-to-play</label>
         <label class="chk"><input type="checkbox" id="f-adult" checked> Exclude adult-only content</label>
@@ -334,53 +336,28 @@
         <b>Tags:</b> Steam's own user tags; unknown names are flagged with the closest real tag.</div>
     </details>
 
-    <!-- Developer input -->
-    <div class="card" id="pane-dev">
-      <label class="lbl">Search a developer, publisher, or one of their games</label>
-      <div class="row">
-        <input id="dev-q" placeholder="Klei · Supergiant · Paradox · Hollow Knight" style="flex:3" />
-        <button class="btn-primary" id="btn-dev-search" style="flex:1">Analyze</button>
-      </div>
-      <div class="grid2" style="margin-top:12px">
-        <div>
-          <label class="lbl">Output</label>
-          <select id="dev-sort">
-            <option value="tiers">Tiers (Skip the Hits)</option>
-            <option value="band">Skip Top X, Take Next Y</option>
-            <option value="all">Full Catalog</option>
-          </select>
-        </div>
-        <div class="row" id="dev-band-opts">
-          <div><label class="lbl">Skip top</label><input id="dev-skip" type="number" value="3" min="0" max="300"></div>
-          <div><label class="lbl">Take next</label><input id="dev-size" type="number" value="20" min="1" max="300"></div>
-        </div>
-      </div>
-      <div id="dev-results" class="listpick hide" style="margin-top:12px"></div>
-    </div>
-
     <!-- Library: analyze what you own (≈ Manage Playlists in Tier2 for Spotify) -->
     <div class="card hide" id="pane-library">
       <label class="lbl">Analyze your Steam library</label>
       <div id="lib-summary" class="small muted" style="margin-bottom:10px"></div>
       <div class="grid2">
-        <label class="chk"><input type="checkbox" id="lib-backlog" checked> Backlog worth a real try (ranked by how well it fits what you play)</label>
-        <label class="chk"><input type="checkbox" id="lib-devcuts" checked> Deeper cuts from the developers you play most</label>
-        <div class="row" style="align-items:center">
-          <label class="chk" style="flex:2"><input type="checkbox" id="lib-similar" checked> Similar games you don't own</label>
-          <input id="lib-sim-n" type="number" value="20" min="5" max="60" style="flex:1" title="How many similar games to suggest">
-        </div>
-        <div class="row" style="align-items:center">
-          <div style="flex:2" class="small muted">Barely played means under</div>
-          <input id="lib-hours" type="number" value="2" min="0" max="50" step="0.5" style="flex:1" title="Hours">
-        </div>
+        <div><label class="lbl">Barely played means under (hours)</label><input id="lib-hours" type="number" value="2" min="0" max="50" step="0.5"></div>
+        <div><label class="lbl">Barely Played Games to Recommend</label><input id="lib-backlog-n" type="number" value="25" min="1" max="100"></div>
+        <div><label class="lbl">Recommended New Games Restriction</label>
+          <select id="lib-restrict">
+            <option value="developer">Developer</option>
+            <option value="publisher">Publisher</option>
+            <option value="none">No Restrictions</option>
+          </select></div>
+        <div><label class="lbl">New Games to Recommend</label><input id="lib-new-n" type="number" value="20" min="1" max="60"></div>
       </div>
       <button class="btn-primary" id="btn-lib-go" style="margin-top:14px;width:100%">Analyze Library</button>
-      <div class="small muted" style="margin-top:8px">Steam has no API to change your library, so nothing here edits Steam. Play opens a game you own; Store opens one you don't; Export or Inventory keeps the list.</div>
+      <div class="small muted" style="margin-top:8px">Backlog worth a real try: games you own but barely played, picked by how well they fit what you actually play. Recommended new games are ones you don't own: from the developers you play most, from the publishers you play most, or anything similar to what you play. Nothing here changes your Steam library.</div>
     </div>
 
     <!-- Mix: the "next tier" of a tag and/or decade -->
     <div class="card hide" id="pane-mix">
-      <label class="lbl">Build a deeper mix from a tag or genre, optionally a decade</label>
+      <label class="lbl">Dig below the obvious picks of a genre or tag, optionally a decade</label>
       <div class="row">
         <input id="mix-tag" placeholder="2010s metroidvania · 90s strategy · cozy farming" style="flex:2" />
         <select id="mix-genre" style="flex:2">
@@ -395,23 +372,23 @@
           <option>Visual Novel</option><option>Horror</option><option>Boomer Shooter</option>
           <option>Racing</option><option>Sports</option><option>Story Rich</option><option>Co-op</option>
         </select>
-        <button class="btn-primary" id="btn-mix-go" style="flex:1">Build Mix</button>
+        <button class="btn-primary" id="btn-mix-go" style="flex:1">Find Games</button>
       </div>
       <div class="grid2" style="margin-top:14px">
         <div><label class="lbl">Skip the top</label><input id="mix-skip" type="number" value="25" min="0" max="300"> <span class="small muted">obvious picks</span></div>
-        <div><label class="lbl">Mix size</label><input id="mix-size" type="number" value="50" min="10" max="100"> <span class="small muted">games</span></div>
+        <div><label class="lbl">Games to show</label><input id="mix-size" type="number" value="50" min="10" max="100"> <span class="small muted">games</span></div>
       </div>
-      <label class="chk" style="margin-top:12px"><input type="checkbox" id="mix-byreviews" checked> Rank by review count (all languages) — uncheck for Steam's own relevance order</label>
-      <div class="small muted" style="margin-top:8px">Type tags and/or a decade, or pick a tag from the list (typed words win over the list). Several tags narrow the mix to games carrying all of them. Your words are matched to Steam's real tags first, typos included. Steam's search can't list games by year alone, so a decade needs at least one tag.</div>
+      <label class="chk" style="margin-top:12px"><input type="checkbox" id="mix-byreviews" checked> Skip the most-reviewed games (all languages) — uncheck to skip the top of Steam's own relevance order instead</label>
+      <div class="small muted" style="margin-top:8px">Type tags and/or a decade, or pick a tag from the list (typed words win over the list). Several tags narrow it to games carrying all of them. Your words are matched to Steam's real tags first, typos included. Steam's search can't list games by year alone, so a decade needs at least one tag.</div>
     </div>
 
-    <!-- Sommelier: learn taste (playtime + Cellar), pour, keep, Cellar -->
+    <!-- Sommelier: learn taste (playtime + Wish List), pour -->
     <div class="card hide" id="pane-somm">
       <label class="lbl">Taste source</label>
       <select id="somm-src">
         <option value="top">Your most-played games (all time)</option>
         <option value="recent">What you've played lately (last 2 weeks, plus top games)</option>
-        <option value="cellar">Your Cellar only</option>
+        <option value="wish">Your Wish List only</option>
       </select>
       <div id="somm-profile" class="small muted" style="margin-top:8px"></div>
 
@@ -425,17 +402,11 @@
       <div id="somm-msg" style="margin-top:8px"></div>
       <div id="somm-tasting" style="margin-top:14px"></div>
       <div class="row hide" id="somm-actions" style="margin-top:12px">
-        <button class="btn-primary" id="btn-somm-pick" style="flex:1">🎲 Pick One for Me</button>
-        <button class="btn-primary" id="btn-somm-cellar" style="flex:1">Add to Cellar</button>
         <button class="btn-ghost" id="btn-somm-pour2" style="flex:1">Pour Another</button>
       </div>
-      <details style="margin-top:14px" id="somm-cellar-wrap">
-        <summary class="small" style="cursor:pointer;font-weight:700">Your Cellar <span class="muted" id="somm-cellar-ct">(0)</span></summary>
-        <div id="somm-cellar" class="listpick" style="margin-top:8px;max-height:240px"></div>
-      </details>
     </div>
 
-    <div class="card hide" id="pane-discover">
+    <div class="card" id="pane-discover">
       <label class="lbl">Games you love — we'll find similar but lesser-known ones</label>
       <div class="row">
         <input id="seed-q" placeholder="Hades, then add more…" style="flex:3" />
@@ -485,29 +456,6 @@
 
       <div id="tier-blocks"></div>
 
-      <div class="card">
-        <div class="tierhead" style="margin:0 0 4px"><label class="lbl" style="margin:0">Do something with your ✓ selection</label>
-          <span class="bulk" style="margin-left:auto"><button class="btn-xs" id="btn-keep-every">✓ Keep everything</button><button class="btn-xs" id="btn-drop-every">Drop everything</button></span></div>
-        <div class="small muted" style="margin:6px 0 10px">Actions use the games marked <b>✓ Keep</b>. Tap ＋ on a row (e.g. a removed hit) to add it back, or ✓ to drop one.</div>
-        <div class="row">
-          <button class="btn-primary" id="btn-pick" style="flex:1">🎲 Pick One for Me</button>
-          <button class="btn-primary" id="btn-open-save" style="flex:1">Export</button>
-          <button class="btn-ghost" id="btn-add-inv" style="flex:1">Add to Inventory</button>
-        </div>
-
-        <!-- Export popup -->
-        <div class="hide" id="save-popup" style="margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel-2)">
-          <label class="lbl">List name</label>
-          <input id="save-name" placeholder="List name" style="width:100%" />
-          <div class="row" style="margin-top:10px">
-            <button class="btn-primary" id="btn-save-copy" style="flex:1">Copy List</button>
-            <button class="btn-primary" id="btn-save-csv" style="flex:1">Download CSV</button>
-            <button class="btn-ghost" id="btn-save-cancel" style="flex:1">Cancel</button>
-          </div>
-        </div>
-
-        <div id="save-msg" style="margin-top:12px"></div>
-      </div>
     </div>
 
     <details id="dbg-wrap" class="card">
@@ -521,7 +469,7 @@
   </section>
 
   <footer>
-    Tier2 Games · single page + one read-only proxy · built on the Steam Web API (your library + playtime), the Steam store (catalog, tags, reviews, "More like this") and Steam's store query (tag rankings for Mix).
+    Tier2 Games · single page + one read-only proxy · built on the Steam Web API (your library + playtime), the Steam store (catalog, tags, reviews, "More like this", tag rankings) and SteamCharts (all-time peak players).
     Not affiliated with Valve or Steam.
   </footer>
 </div>
@@ -534,7 +482,7 @@
    Review count is the popularity signal — Steam's stand-in for Last.fm playcount.
    ============================================================ */
 
-const BUILD = "s3 · 2026-12-03 · mix via store query";
+const BUILD = "s4 · 2026-12-07 · library rework, wish list, peak players";
 
 const PROXY = "/api/steam";
 const LS = {
@@ -543,7 +491,8 @@ const LS = {
   steamid:  "tier2s_steamid",          // {input, id}: resolved once per profile input
   guest:    "tier2s_guest",
   filters:  "tier2s_filters",
-  inventory:"tier2s_inventory",
+  inventory:"tier2s_inventory",       // Wish List picks not on Steam yet
+  peaks:    "tier2s_peaks",
   tags:     "tier2s_taglist"
 };
 
@@ -623,7 +572,7 @@ $("#btn-reconnect").onclick = ()=>connect(true);
 /* Escape closes any open panel / popup */
 document.addEventListener("keydown",(e)=>{
   if(e.key==="Escape"){
-    ["#save-popup","#help-panel","#settings-panel","#inventory-panel","#seed-results","#dev-results"]
+    ["#help-panel","#settings-panel","#inventory-panel","#seed-results"]
       .forEach(id=>{ const p=$(id); if(p && !p.classList.contains("hide")) p.classList.add("hide"); });
   }
 });
@@ -799,7 +748,7 @@ let _fs=null;
 function filterState(){
   if(_fs) return _fs;
   const n=id=>{ const v=parseFloat($(id).value); return Number.isFinite(v)&&v>0 ? v : 0; };
-  _fs={ owned:$("#f-owned").checked, early:$("#f-early").checked, f2p:$("#f-f2p").checked, adult:$("#f-adult").checked,
+  _fs={ owned:$("#f-owned").checked, wish:$("#f-wish").checked, early:$("#f-early").checked, f2p:$("#f-f2p").checked, adult:$("#f-adult").checked,
         minPct:n("#f-minpct"), maxPrice:$("#f-maxprice").value.trim()==="" ? null : Math.max(0, parseFloat($("#f-maxprice").value)||0),
         lo:n("#f-minyear"), hi:n("#f-maxyear"), years:blockedYears(), devs:blockedDevs(), tags:blockedTags() };
   return _fs;
@@ -808,6 +757,7 @@ function invalidateFilters(){ _fs=null; }
 /* Why a game fails the Filters card ("" = passes). opts.allowOwned: Library's backlog is owned by definition. */
 function filterReason(g, F=filterState(), opts={}){
   if(!opts.allowOwned && F.owned && ownedInfo(g.appid)) return "You own it";
+  if(F.wish && STEAM_WISH.has(g.appid)) return "On your Steam wishlist";
   if(F.early && g.early) return "Early Access";
   if(F.f2p && g.free) return "Free to play";
   if(F.adult && (g.adult || ADULT_TAGS.some(t=>g.tagNames?.has(t)))) return "Adult content";
@@ -845,18 +795,8 @@ const splitList = id => ($(id).value||"").split(",").map(s=>s.trim()).filter(Boo
 function blockedDevs(){ return new Set(splitList("#f-blockdevs").map(s=>s.toLowerCase())); }
 function blockedTags(){ return new Set(splitList("#f-blocktags").map(s=>s.toLowerCase())); }
 
-/* Tier engine. A studio has tens of games, not hundreds of songs, so the hit count scales
-   with catalog size and the Spotify build's 50–60 / 95–100 buffer bands are dropped. */
+/* How many of a studio's most-reviewed games count as its hits, scaled to catalog size. */
 function hitCount(n){ return n>=40?10 : n>=15?5 : n>=6?3 : n>=3?1 : 0; }
-function assignTiers(games){
-  const ranked=[...games].sort((a,b)=>(b.reviews||0)-(a.reviews||0));
-  const H=hitCount(ranked.length);
-  const tier1=ranked.slice(0,H).map(g=>({...g,tier:1}));
-  const rest=ranked.slice(H), scores=rest.map(g=>g.reviews||0), n=rest.length;
-  const pctOf=v=>{ if(n<=1) return 50; return scores.filter(s=>s<v).length/(n-1)*100; };
-  const out=rest.map(g=>{ const p=pctOf(g.reviews||0); return {...g, pct2:p, tier: p>=60?2 : p>=25?3 : 4}; });
-  return {tier1, hits:H, scored:[...tier1, ...out]};
-}
 
 /* Taste: playtime-weighted tag profile with diminishing returns (log1p hours), as in the
    project scope. Generic tags ("Singleplayer", "Indie"…) say little about taste and are skipped. */
@@ -864,16 +804,17 @@ const GENERIC_TAGS=new Set(["Singleplayer","Indie","2D","3D","Great Soundtrack",
   "Free to Play","Early Access","Controller","Family Friendly","Beautiful","Stylized","Realistic","Cartoony","Classic",
   "Masterpiece","Addictive","Replay Value","Multiplayer","Casual","Action","Adventure","Fantasy","Sci-fi","Old School"]);
 function buildTaste(entries){                     // [{g, hours}]
-  const T={}, D={};
+  const T={}, D={}, P={};
   for(const {g,hours} of entries){
     if(!g || !(hours>0)) continue;
     const w=Math.log1p(hours), maxW=Math.max(1,...g.tags.map(t=>t.w));
     for(const t of g.tags){ if(GENERIC_TAGS.has(tagName(t.id))) continue; T[t.id]=(T[t.id]||0)+w*(t.w/maxW); }
     for(const d of g.dev) D[d]=(D[d]||0)+hours;
+    for(const d of g.pub) P[d]=(P[d]||0)+hours;
   }
   const max=Math.max(1e-9,...Object.values(T));
   for(const k in T) T[k]/=max;
-  return {tags:T, devs:D};
+  return {tags:T, devs:D, pubs:P};
 }
 function fitScore(g, taste){                      // 0–100: how much of this game's tag mass you play
   const tags=g.tags.filter(t=>!GENERIC_TAGS.has(tagName(t.id)));
@@ -923,6 +864,7 @@ async function loadLibrary(){
     recent:(g.playtime_2weeks||0)/60, last:g.rtime_last_played||0,
     icon:g.img_icon_url?`https://media.steampowered.com/steamcommunity/public/images/apps/${g.appid}/${g.img_icon_url}.jpg`:""
   }])) };
+  await loadSteamWishlist();
   return LIB;
 }
 function libSummary(){
@@ -934,7 +876,7 @@ function libSummary(){
 function setWho(){
   $("#who").textContent = LIB ? `${LIB.persona} · ${LIB.games.size} games` : "no library";
   $("#lib-summary").innerHTML = libSummary();
-  renderLibSeeds();
+  renderLibSeeds(); updateInvBtn();
 }
 async function connect(fromKeys=false){
   const out = fromKeys ? "#cfg2-msg" : "#cfg-msg";
@@ -953,7 +895,7 @@ $("#btn-guest").onclick = ()=>{ localStorage.setItem(LS.guest,"1"); setWho(); se
 /* ============================================================
    UI: views + tabs
    ============================================================ */
-let MODE = "dev";
+let MODE = "discover";
 function setView(inApp){
   show("#view-landing", !inApp);
   show("#view-app", inApp);
@@ -963,7 +905,7 @@ document.querySelectorAll(".tab").forEach(tab=>{
     document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
     tab.classList.add("active");
     MODE = tab.dataset.mode;
-    ["dev","library","discover","mix","somm"].forEach(m=>show("#pane-"+m, MODE===m));
+    ["library","discover","mix","somm"].forEach(m=>show("#pane-"+m, MODE===m));
     msg("#app-msg","");
     if(TAB_STATE[MODE]){ TAB_STATE[MODE](); }     // restore this tab's last run
     else show("#results", false);
@@ -988,6 +930,7 @@ function setProgress(p,label){
 function updateFilterSummary(){
   const F=filterState(), parts=[];
   if(F.owned) parts.push("owned");
+  if(F.wish) parts.push("wishlisted");
   if(F.early) parts.push("Early Access");
   if(F.f2p) parts.push("free-to-play");
   if(F.adult) parts.push("adult-only");
@@ -1002,7 +945,7 @@ function updateFilterSummary(){
 }
 ["input","change"].forEach(ev=>$("#filters-card").addEventListener(ev,()=>{ invalidateFilters(); updateFilterSummary(); saveFilters(); }));
 /* Every Filters field persists, so the card follows the user across sessions. */
-const FILTER_FIELDS={ "f-owned":"checked","f-early":"checked","f-f2p":"checked","f-adult":"checked","f-minpct":"value","f-maxprice":"value",
+const FILTER_FIELDS={ "f-owned":"checked","f-wish":"checked","f-early":"checked","f-f2p":"checked","f-adult":"checked","f-minpct":"value","f-maxprice":"value",
   "f-minyear":"value","f-maxyear":"value","f-blockyears":"value","f-blockdevs":"value","f-blocktags":"value" };
 function saveFilters(){
   const o={}; for(const [id,p] of Object.entries(FILTER_FIELDS)) o[id]=document.getElementById(id)[p];
@@ -1071,93 +1014,12 @@ updateFilterSummary();
 renderDevPreview();
 renderTagPreview();
 
-/* ---------- Developer search ---------- */
-$("#btn-dev-search").onclick = devSearch;
-$("#dev-q").addEventListener("keydown",e=>{if(e.key==="Enter")devSearch();});
-/* A typed name can be a studio or a game. The store's text search matches both titles and
-   studio names, so read the studios behind the top matches; names containing the query first. */
-async function devSearch(){
-  const q=$("#dev-q").value.trim(); if(!q) return;
-  msg("#app-msg",""); show("#results",false);
-  const box=$("#dev-results");
-  box.innerHTML='<div class="it muted"><span class="spin"></span> Searching Steam…</div>'; box.classList.remove("hide");
-  try{
-    const opts=new Map();   // lower name|role -> {name, role, via:[game names]}
-    const add=(name, role, via)=>{ const k=name.toLowerCase()+"|"+role; const o=opts.get(k)||{name,role,via:[]}; o.via.push(via); opts.set(k,o); };
-    const s=await proxy("search",{term:q, count:15});
-    const games=(await getItems((s.items||[]).map(i=>i.appid))).filter(isGame);
-    for(const g of games){
-      g.dev.forEach(d=>add(d,"developer",g.name));
-      g.pub.forEach(p=>{ if(!g.dev.includes(p)) add(p,"publisher",g.name); });
-    }
-    const ql=q.toLowerCase(), hit=o=>o.name.toLowerCase().includes(ql)?1:0;
-    const list=[...opts.values()].sort((a,b)=>hit(b)-hit(a) || b.via.length-a.via.length).slice(0,10);
-    box.innerHTML="";
-    if(!list.length){ box.innerHTML='<div class="it muted">No developers, publishers or games found.</div>'; return; }
-    for(const o of list){
-      const it=el("div","it",`<div class="meta"><div class="title">${esc(o.name)}</div>
-        <div class="sub">${o.role} · ${esc(o.via.slice(0,2).join(", "))}${o.via.length>2?` +${o.via.length-2} more`:""}</div></div>`);
-      it.onclick=()=>{ box.classList.add("hide"); runDev(o); };
-      box.appendChild(it);
-    }
-  }catch(e){ box.classList.add("hide"); msg("#app-msg", e.message==="RL_STOP"?rlMessage():esc(e.message.split("\n")[0]), "err"); }
-}
-
-$("#dev-sort").addEventListener("change",()=>show("#dev-band-opts", $("#dev-sort").value==="band"));
-show("#dev-band-opts", false);
-
-async function runDev(studio){
-  resetRL(); msg("#app-msg",""); show("#results",false);
-  const out=$("#dev-sort").value, f=filterFns();
-  try{
-    setProgress(0.05,`Reading ${studio.name}'s catalog…`);
-    const ids=await catalogOf(studio.name, studio.role);
-    if(!ids.length){ setProgress(1); msg("#app-msg",`Steam lists no games with ${esc(studio.role)} “${esc(studio.name)}”.`,"err"); return; }
-    setProgress(0.3,`Ranking ${ids.length} games by reviews…`);
-    const all=(await getItems(ids, p=>setProgress(0.3+p*0.6,"Ranking by reviews…"))).filter(isGame);
-    const dropped=all.filter(g=>!f(g)).length;
-    const games=all.filter(f).sort((a,b)=>b.reviews-a.reviews);
-    setProgress(1);
-    if(!games.length){ msg("#app-msg",`All ${all.length} of ${esc(studio.name)}'s games were removed by your Filters${LIB&&filterState().owned?" (including games you own)":""}.`,"err"); return; }
-    const note=dropped ? `${dropped} game${dropped>1?"s":""} removed by your Filters.` : "";
-    if(out==="all"){
-      runRender(()=>renderGameList(`${studio.name} — full catalog`, `${studio.name} Catalog`, games, {}));
-    } else if(out==="band"){
-      const skip=Math.max(0, parseInt($("#dev-skip").value,10)||0);
-      const size=Math.max(1, parseInt($("#dev-size").value,10)||20);
-      const band=games.slice(skip, skip+size).map((g,i)=>({...g, _right:`#${skip+i+1}`}));
-      if(!band.length){ msg("#app-msg",`${esc(studio.name)} has only ${games.length} games after your Filters — lower Skip top.`,"err"); return; }
-      runRender(()=>renderGameList(`${studio.name} — ranks ${skip+1}–${skip+band.length}`, `${studio.name} #${skip+1}+`, band, {}));
-    } else {
-      const {tier1, hits, scored}=assignTiers(games);
-      runRender(()=>renderResults({ title:`${studio.name} — deeper cuts`, defaultName:`${studio.name} Deep Dive`, all:scored, tier1, hits }));
-    }
-    if(rlActive()) msg("#app-msg",rlMessage()+(note?" "+note:""),"err"); else if(note) msg("#app-msg",note,"ok");
-  }catch(e){ setProgress(1); msg("#app-msg", e.message==="RL_STOP"?rlMessage():esc(e.message.split("\n")[0]), "err"); }
-}
-
-/* flat-list renderer for band / catalog output */
-function renderGameList(title, defaultName, list){
-  $("#result-title").textContent=title;
-  RESULT={tracks:[],excluded:modeExcl()};
-  const stats=$("#result-stats"); stats.innerHTML="";
-  stats.append(statCard(list.length,"games"), statCard(list.filter(g=>ownedInfo(g.appid)).length,"you own"),
-    statCard(list[0]?.reviews?abbrev(list[0].reviews):"—","most reviews"),
-    statCard(list[list.length-1]?.reviews?abbrev(list[list.length-1].reviews):"—","fewest reviews"));
-  show("#freshness-wrap",false);
-  const blocks=$("#tier-blocks"); blocks.innerHTML="";
-  blocks.appendChild(listBlock("--t2", title, list, 100));
-  $("#save-name").value=defaultName;
-  show("#results",true); msg("#save-msg","");
-  if(_freshRender) $("#results").scrollIntoView({behavior:"smooth"});
-}
-
 /* ============================================================
    Library — analyze what you own (the Steam counterpart of Manage Playlists).
    Steam can't change a library through the API, so this reads and suggests; nothing is applied.
    ============================================================ */
 const LIBOPT_LS="tier2s_library_opts";
-const LIBOPT_FIELDS={ "lib-backlog":"checked","lib-devcuts":"checked","lib-similar":"checked","lib-sim-n":"value","lib-hours":"value" };
+const LIBOPT_FIELDS={ "lib-hours":"value","lib-backlog-n":"value","lib-restrict":"value","lib-new-n":"value" };
 (function libInit(){
   let saved={}; try{ saved=JSON.parse(localStorage.getItem(LIBOPT_LS))||{}; }catch(_){}
   for(const [id,prop] of Object.entries(LIBOPT_FIELDS)){
@@ -1170,12 +1032,12 @@ const LIBOPT_FIELDS={ "lib-backlog":"checked","lib-devcuts":"checked","lib-simil
   }
 })();
 function libOpts(){
-  const v=id=>document.getElementById(id);
-  return { backlog:v("lib-backlog").checked, devcuts:v("lib-devcuts").checked, similar:v("lib-similar").checked,
-    simN:Math.max(5, Math.min(60, parseInt(v("lib-sim-n").value,10)||20)),
-    thr:Math.max(0, parseFloat(v("lib-hours").value)||2) };
+  const v=id=>document.getElementById(id).value, num=(id,d,lo,hi)=>Math.max(lo, Math.min(hi, parseInt(v(id),10)||d));
+  const thr=parseFloat(v("lib-hours"));
+  return { thr:Number.isFinite(thr)&&thr>=0 ? thr : 2, backlogN:num("lib-backlog-n",25,1,100),
+    restrict:["developer","publisher","none"].includes(v("lib-restrict")) ? v("lib-restrict") : "developer", newN:num("lib-new-n",20,1,60) };
 }
-/* Owned games with metadata: the most-played (taste evidence) and, when asked, the backlog. */
+/* Owned games with metadata: the most-played (taste evidence) and the barely played. */
 async function ownedWithMeta(onProg, {top=150, backlogUnder=null}={}){
   const all=[...LIB.games.values()].sort((a,b)=>b.hours-a.hours);
   const want=all.slice(0,top);
@@ -1211,84 +1073,80 @@ async function analyzeLibrary(){
   const O=libOpts(), notes=[];
   try{
     setProgress(0.03,"Reading your library…");
-    const rows=await ownedWithMeta(p=>setProgress(0.03+p*0.3,"Reading your library…"), {backlogUnder:O.backlog?O.thr:null});
+    const rows=await ownedWithMeta(p=>setProgress(0.03+p*0.3,"Reading your library…"), {backlogUnder:O.thr});
     const played=rows.filter(r=>r.o.hours>=1 && r.g);
     const taste=buildTaste(played.map(r=>({g:r.g, hours:r.o.hours})));
-    const asRow=(r,why)=>({...r.g, _right:fmtHours(r.o.hours), _why:why});
 
-    // heavy rotation: the "hits" of your own library
-    const heavy=rows.filter(r=>r.g && r.o.hours>=Math.max(O.thr,1)).slice(0,10).map(r=>asRow(r, r.o.recent>0?`${fmtHours(r.o.recent)} in the last 2 weeks`:""));
+    // Backlog worth a real try: owned, under the threshold, the best fits for what you actually play
+    const fo=filterFns({allowOwned:true});
+    let backlog=rows.filter(r=>r.o.hours<O.thr && isGame(r.g) && fo(r.g))
+      .map(r=>({r, fit:fitScore(r.g,taste)})).filter(x=>x.fit>0).sort((a,b)=>b.fit-a.fit).slice(0,O.backlogN)
+      .map(({r,fit})=>({...r.g, _why:`${fit}% fit · ${fitTags(r.g,taste).join(", ")}`}));
+    if(rows.some(r=>r.o.hours<O.thr && !r.g)) notes.push("some barely played games have no store page any more and were skipped");
 
-    // backlog: owned, under the threshold, ranked by fit to what you actually play
-    let backlog=[];
-    if(O.backlog){
-      const f=filterFns({allowOwned:true});
-      backlog=rows.filter(r=>r.o.hours<O.thr && isGame(r.g) && f(r.g))
-        .map(r=>({r, fit:fitScore(r.g,taste)})).filter(x=>x.fit>0).sort((a,b)=>b.fit-a.fit).slice(0,80)
-        .map(({r,fit})=>({...asRow(r, `${fit}% fit · ${fitTags(r.g,taste).join(", ")}`), _right:`${fit}% fit`}));
-      if(rows.filter(r=>r.o.hours<O.thr && !r.g).length) notes.push("some backlog games have no store page any more and were skipped");
-    }
-
-    // deeper cuts from the developers you play most (games you don't own, below each studio's hits)
+    // Recommended new games: ones you don't own, by the chosen restriction
     const f=filterFns(), taken=new Set(LIB.games.keys());
-    const devcuts=[];
-    if(O.devcuts){
-      const devs=Object.entries(taste.devs).filter(([,h])=>h>=10).sort((a,b)=>b[1]-a[1]).slice(0,6);
-      for(let i=0;i<devs.length && !rlActive();i++){
-        const [dev,h]=devs[i];
-        setProgress(0.35+i/devs.length*0.25, `Digging into ${dev}…`);
-        let games; try{ games=(await getItems(await catalogOf(dev))).filter(isGame).sort((a,b)=>b.reviews-a.reviews); }catch(e){ if(e.message==="RL_STOP") break; continue; }
-        const hits=new Set(games.slice(0,hitCount(games.length)).map(g=>g.appid));
-        games.filter(g=>!taken.has(g.appid) && !hits.has(g.appid) && f(g)).slice(0,6).forEach(g=>{
-          taken.add(g.appid); devcuts.push({...g, _why:`${dev} · you've played ${fmtHours(h)} of their games`});
-        });
-      }
-    }
-
-    // similar games you don't own, seeded from your most-played (one per developer)
-    const similar=[];
-    if(O.similar && !rlActive()){
+    let fresh=[];
+    if(O.restrict==="none"){
+      // anything similar to your most-played games (one seed per developer)
       const seeds=[], seenDev=new Set();
       for(const r of played){ const d=r.g.dev[0]||r.g.name; if(seenDev.has(d)) continue; seenDev.add(d); seeds.push(r.g); if(seeds.length>=8) break; }
-      const pool=(await similarPool(seeds,(p,n)=>setProgress(0.62+p*0.2,`Finding games like ${n}…`))).filter(e=>!taken.has(e.appid)).slice(0,200);
-      setProgress(0.84,"Checking suggestions…");
+      const pool=(await similarPool(seeds,(p,n)=>setProgress(0.36+p*0.4,`Finding games like ${n}…`))).filter(e=>!taken.has(e.appid)).slice(0,200);
+      setProgress(0.8,"Checking suggestions…");
       await getItems(pool.map(e=>e.appid));
       for(const e of pool){
         const g=itemCache.get(e.appid);
         if(!isGame(g) || !f(g) || g.reviews<MIN_REVIEWS) continue;
-        taken.add(g.appid); similar.push({...g, _why:likeWhy(e)});
-        if(similar.length>=O.simN) break;
+        fresh.push({...g, _why:`${likeWhy(e)} · ${fitScore(g,taste)}% fit`});
+        if(fresh.length>=O.newN) break;
       }
-      if(!similar.length && seeds.length) notes.push("no similar games passed your filters");
+      if(!fresh.length && seeds.length) notes.push("no similar games passed your filters");
+    } else {
+      // deeper cuts (below each studio's hits) from the developers or publishers you play most
+      const role=O.restrict, who=role==="developer"?"developers":"publishers";
+      const studios=Object.entries(role==="developer"?taste.devs:taste.pubs).filter(([,h])=>h>=10).sort((a,b)=>b[1]-a[1]).slice(0,8);
+      const per=Math.max(3, Math.ceil(O.newN/3)), cands=[];
+      for(let i=0;i<studios.length && !rlActive();i++){
+        const [name,h]=studios[i];
+        setProgress(0.36+i/studios.length*0.5, `Digging into ${name}…`);
+        let games; try{ games=(await getItems(await catalogOf(name, role))).filter(isGame).sort((a,b)=>b.reviews-a.reviews); }catch(e){ if(e.message==="RL_STOP") break; continue; }
+        const hits=new Set(games.slice(0,hitCount(games.length)).map(g=>g.appid));
+        games.filter(g=>!taken.has(g.appid) && !hits.has(g.appid) && f(g)).slice(0,per).forEach(g=>{
+          taken.add(g.appid); const fit=fitScore(g,taste);
+          cands.push({...g, _fit:fit, _why:`${name} · you've played ${fmtHours(h)} of their games · ${fit}% fit`});
+        });
+      }
+      fresh=cands.sort((a,b)=>b._fit-a._fit).slice(0,O.newN);
+      if(!studios.length) notes.push(`none of your ${who} has 10 hours of playtime yet — try No Restrictions`);
+      else if(!fresh.length) notes.push(`you own everything from your top ${who}, or Filters removed the rest`);
     }
 
+    setProgress(0.95,"Sorting…");
+    backlog=await sortByPop(backlog); fresh=await sortByPop(fresh);
     setProgress(1);
-    runRender(()=>renderLibrary({rows, heavy, backlog, devcuts, similar, O}));
+    runRender(()=>renderLibrary({rows, backlog, fresh, O}));
     const note=notes.length ? "Note: "+esc(notes.join("; "))+"." : "";
     if(rlActive()) msg("#app-msg", rlMessage()+(note?" "+note:""), "err"); else if(note) msg("#app-msg", note, "ok");
   }catch(e){ setProgress(1); msg("#app-msg", e.message==="RL_STOP"?rlMessage():esc(e.message.split("\n")[0]),"err"); }
 }
 
+const RESTRICT_LBL={ developer:"from the developers you play most", publisher:"from the publishers you play most", none:"no restrictions" };
 function renderLibrary(M){
-  const {rows, heavy, backlog, devcuts, similar, O}=M;
+  const {rows, backlog, fresh, O}=M;
   $("#result-title").textContent=`${LIB.persona} — library analysis`;
-  RESULT={tracks:[],excluded:modeExcl()};
   const owned=rows.length, tried=rows.filter(r=>r.o.hours>=O.thr).length;
   const stats=$("#result-stats"); stats.innerHTML="";
   stats.append(statCard(owned.toLocaleString(),"games owned"), statCard(tried.toLocaleString(),`played ${O.thr}h+`),
-    statCard(Math.round(rows.reduce((s,r)=>s+r.o.hours,0)).toLocaleString(),"hours played"), statCard((owned-tried).toLocaleString(),"backlog"));
+    statCard(Math.round(rows.reduce((s,r)=>s+r.o.hours,0)).toLocaleString(),"hours played"), statCard((owned-tried).toLocaleString(),"barely played"));
   const share=owned?Math.round(tried/owned*100):0;
   show("#freshness-wrap", true);
   $("#freshness-title").textContent="Library played";
   $("#gauge").style.setProperty("--p",share); $("#gauge-n").textContent=share+"%";
   $("#freshness-note").textContent=`${tried} of ${owned} games have at least ${O.thr} h. The rest is your backlog — the best fits are below.`;
   const blocks=$("#tier-blocks"); blocks.innerHTML="";
-  blocks.appendChild(listBlock("--t1","Heavy rotation — your own hits (not selected)",heavy,10,true,"Nothing played yet."));
-  if(O.backlog) blocks.appendChild(listBlock("--t2","Backlog worth a real try — you already own these",backlog,25,false,"No unplayed games fit your taste with the current Filters."));
-  if(O.devcuts) blocks.appendChild(listBlock("--t3","Deeper cuts from your developers",devcuts,30,false,"No deeper cuts — you own them all, or Filters removed them."));
-  if(O.similar) blocks.appendChild(listBlock("--t3","Similar games you don't own",similar,30,false,"No similar games found."));
-  $("#save-name").value=`${LIB.persona} — Tier2 picks`;
-  show("#results",true); msg("#save-msg","");
+  blocks.appendChild(listBlock("--t2","Backlog worth a real try — you already own these",backlog,30,"No barely played games fit your taste with the current Filters."));
+  blocks.appendChild(listBlock("--t3",`Recommended new games — ${RESTRICT_LBL[O.restrict]}`,fresh,30,"Nothing to recommend with this restriction and your Filters."));
+  show("#results",true);
   if(_freshRender) $("#results").scrollIntoView({behavior:"smooth"});
 }
 
@@ -1383,12 +1241,12 @@ async function runDiscover(){
     setProgress(1);
     if(!kept){ msg("#app-msg", tooBig ? "Every match was too well known for this setting. Slide 'How obscure?' toward bigger names." : "No hidden gems passed your Filters. Loosen them, or add another seed.","err"); return; }
     if(rlActive()) msg("#app-msg",rlMessage(),"err");
+    for(const games of groups.values()) await sortByPop(games);
     runRender(()=>renderDiscover([...groups.entries()].map(([seed,games])=>({seed,games}))));
   }catch(e){ setProgress(1); msg("#app-msg", e.message==="RL_STOP"?rlMessage():esc(e.message.split("\n")[0]),"err"); }
 }
 
 function renderDiscover(groups){
-  RESULT={tracks:[],excluded:modeExcl()};
   const all=groups.flatMap(g=>g.games);
   $("#result-title").textContent="Hidden gems";
   const stats=$("#result-stats"); stats.innerHTML="";
@@ -1398,8 +1256,7 @@ function renderDiscover(groups){
   show("#freshness-wrap", false);
   const blocks=$("#tier-blocks"); blocks.innerHTML="";
   groups.forEach(g=>blocks.appendChild(listBlock("--t2", `Because you like ${g.seed}`, g.games, 30)));
-  $("#save-name").value="Tier2 Hidden Gems";
-  show("#results",true); msg("#save-msg","");
+  show("#results",true);
   if(_freshRender) $("#results").scrollIntoView({behavior:"smooth"});
 }
 
@@ -1545,7 +1402,7 @@ async function runMix(){
       const newSkip=Math.floor(ranked.length*0.25);
       if(newSkip<skip){ notes.push(`only ${ranked.length} games fit, so the top ${newSkip} were skipped instead of ${skip}`); skip=newSkip; }
     }
-    const out=ranked.slice(skip).map((g,i)=>({...g, _right: byReviews ? abbrev(g.reviews)+" reviews" : `#${skip+i+1}`})).filter(f).slice(0,size);
+    const out=await sortByPop(ranked.slice(skip).filter(f).slice(0,size));
     setProgress(1);
     if(!out.length){ msg("#app-msg","Everything below the top was removed by your Filters. Loosen them, or lower Skip the top.","err"); return; }
     runRender(()=>renderMix(label, skip, out, byReviews, total));
@@ -1554,38 +1411,26 @@ async function runMix(){
   }catch(e){ setProgress(1); msg("#app-msg", e.message==="RL_STOP"?rlMessage():esc(e.message.split("\n")[0]),"err"); }
 }
 function renderMix(label, skip, list, byReviews, total){
-  $("#result-title").textContent=`${label} — Deeper Mix`;
+  $("#result-title").textContent=`${label} — below the obvious picks`;
   const stats=$("#result-stats"); stats.innerHTML="";
   stats.append(statCard(list.length,"games"), statCard(skip,"hits skipped"),
     statCard(`#${skip+1}+`, byReviews?"by reviews":"by relevance"), statCard(abbrev(total),"tagged on Steam"));
   show("#freshness-wrap", false);
-  RESULT={tracks:[],excluded:modeExcl()};
   const blocks=$("#tier-blocks"); blocks.innerHTML="";
   blocks.appendChild(listBlock("--t2", `The next ${list.length}, below the obvious ${skip}`, list, 100));
-  $("#save-name").value=`${label} Deeper Mix`;
-  show("#results",true); msg("#save-msg","");
+  show("#results",true);
   if(_freshRender) $("#results").scrollIntoView({behavior:"smooth"});
 }
 
 /* ============================================================
    Rendering
    ============================================================ */
-const TIER_META={1:{c:"--t1",l:n=>`Tier 1 · Top-${n} hits (removed)`},2:{c:"--t2",l:()=>"Tier 2 · Fan favorites & deep cuts"},
-  3:{c:"--t3",l:()=>"Tier 3 · Deeper exploration"},4:{c:"--t4",l:()=>"Tier 4 · Obscure"}};
-
-/* ---------- Result selection model (play + include/exclude, per tab) ---------- */
-let RESULT={tracks:[],excluded:new Set()};
 let _freshRender=true;
-const EXCL={};                                   // mode -> Set of excluded keys (persists per tab)
 const TAB_STATE={};                              // mode -> redraw fn (restores #results on tab switch)
-function modeExcl(){ return EXCL[MODE] || (EXCL[MODE]=new Set()); }
-function selKey(g){ return "app:"+g.appid; }
-function abbrev(n){ n=+n||0; if(n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M"; if(n>=1e3) return Math.round(n/1e3)+"K"; return ""+n; }
-function selectedTracks(){ const ex=modeExcl(), seen=new Set(); return RESULT.tracks.filter(g=>!ex.has(g.key) && !seen.has(g.key) && seen.add(g.key)); }
-function runRender(renderFn){                    // fresh analysis: reset selection, store redraw, paint
-  EXCL[MODE]=new Set();
-  TAB_STATE[MODE]=()=>{ _freshRender=false; $("#freshness-title").textContent="Freshness score"; renderFn(); };
-  _freshRender=true; $("#freshness-title").textContent="Freshness score"; renderFn();
+function abbrev(n){ n=+n||0; if(n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M"; if(n>=1e4) return Math.round(n/1e3)+"K"; if(n>=1e3) return (n/1e3).toFixed(1).replace(/\.0$/,"")+"K"; return ""+n; }
+function runRender(renderFn){                    // fresh analysis: store the redraw, paint
+  TAB_STATE[MODE]=()=>{ _freshRender=false; renderFn(); };
+  _freshRender=true; renderFn();
 }
 const storeUrl = appid => `https://store.steampowered.com/app/${appid}/`;
 function priceText(g){
@@ -1594,51 +1439,75 @@ function priceText(g){
   const p="$"+(g.price/100).toFixed(2);
   return g.discount ? `${p} <span class="off">−${g.discount}%</span>` : p;
 }
-function gameLi(g, defaultExcl=false){
+
+/* ---------- All-time peak players ----------
+   The most players a game ever had at one time (SteamCharts, through the proxy). Shown under the
+   review count and used as the tie-break when two games have the same number of reviews.
+   Cached in this browser: a peak only ever grows, so 30 days is plenty; "no data" is rechecked weekly. */
+const PEAK_TTL=30*86400e3, PEAK_MISS_TTL=7*86400e3;
+let PEAKS=(()=>{ try{ return JSON.parse(localStorage.getItem(LS.peaks))||{}; }catch(_){ return {}; } })();   // appid -> [peak, at]
+const peakOf = appid => PEAKS[appid] ? PEAKS[appid][0] : null;                    // null = not loaded yet, 0 = no data
+const peakFresh = appid => !!PEAKS[appid] && Date.now()-PEAKS[appid][1] < (PEAKS[appid][0] ? PEAK_TTL : PEAK_MISS_TTL);
+function savePeaks(){
+  const keys=Object.keys(PEAKS);
+  if(keys.length>6000) keys.sort((a,b)=>PEAKS[a][1]-PEAKS[b][1]).slice(0,2000).forEach(k=>delete PEAKS[k]);
+  try{ localStorage.setItem(LS.peaks, JSON.stringify(PEAKS)); }catch(_){}
+}
+const _peakBusy=new Set();
+async function loadPeaks(appids){
+  const need=[...new Set(appids)].filter(a=>!peakFresh(a) && !_peakBusy.has(a));
+  need.forEach(a=>_peakBusy.add(a));
+  try{
+    for(let i=0;i<need.length && !rlActive();i+=30){
+      let j; try{ j=await proxy("peaks",{appids:need.slice(i,i+30).join(",")}); }catch(_){ break; }
+      for(const [a,n] of Object.entries(j.peaks||{})) PEAKS[a]=[+n||0, Date.now()];
+      savePeaks(); paintPeaks();
+    }
+  } finally { need.forEach(a=>_peakBusy.delete(a)); }
+}
+function peakText(appid){ const n=peakOf(appid); return n==null ? "" : n ? abbrev(n)+" peak players" : "no peak data"; }
+function paintPeaks(){ document.querySelectorAll(".pk[data-app]").forEach(e=>{ e.textContent=peakText(+e.dataset.app); }); }
+let _peakQueue=new Set(), _peakTimer=0;
+function queuePeak(appid){                       // rows ask as they render; one batched request follows
+  if(peakFresh(appid)) return;
+  _peakQueue.add(appid);
+  clearTimeout(_peakTimer);
+  _peakTimer=setTimeout(()=>{ const ids=[..._peakQueue]; _peakQueue=new Set(); loadPeaks(ids); }, 80);
+}
+/* Every suggested section: most reviews first, then all-time peak players for the rare tie.
+   Only tied games need their peak before sorting; the rest load after the rows are on screen. */
+const byPop = (a,b) => (b.reviews||0)-(a.reviews||0) || (peakOf(b.appid)||0)-(peakOf(a.appid)||0);
+async function sortByPop(list){
+  const n=new Map(); for(const g of list) n.set(g.reviews||0, (n.get(g.reviews||0)||0)+1);
+  const tied=list.filter(g=>n.get(g.reviews||0)>1).map(g=>g.appid);
+  if(tied.length) await loadPeaks(tied);
+  return list.sort(byPop);
+}
+
+/* ---------- Result rows ---------- */
+function gameLi(g){
   const li=el("li","tr");
-  g.key = g.key || selKey(g);
-  if(_freshRender && defaultExcl) modeExcl().add(g.key);
-  RESULT.tracks.push(g);
-  const excluded = modeExcl().has(g.key);
-  if(excluded) li.classList.add("excluded");
   const own=ownedInfo(g.appid);
-  const right = g._right!=null ? g._right : (g.reviews ? abbrev(g.reviews)+" reviews" : "");
   const sub=[(g.dev||[])[0], g.year||""].filter(Boolean).join(" · ");
   const bits=[g.reviews&&g.pct!=null?esc(`${g.pct}% positive`):"", priceText(g), g.early?"Early Access":"", own?esc(`Owned · ${fmtHours(own.hours)}`):""].filter(Boolean);
   const play = own && !IS_MOBILE
     ? `<a class="btn-play" href="steam://run/${g.appid}" title="Launch in Steam"><span class="ico">▶</span><span>Play</span></a>`
-    : `<a class="btn-play store" href="${storeUrl(g.appid)}" target="_blank" rel="noopener" title="Open the Steam store page">Store</a>`;
+    : `<a class="btn-play store" href="${storeUrl(g.appid)}" target="_blank" rel="noopener" title="Open the Steam store page">Store Page</a>`;
   // names come from Steam — escape before they touch innerHTML (this page holds the Steam key)
   li.innerHTML=`${g.art?`<img class="art" src="${esc(g.art)}" alt="" loading="lazy">`:`<span class="art"></span>`}<div class="meta"><div class="title"><a href="${storeUrl(g.appid)}" target="_blank" rel="noopener">${esc(g.name)}</a></div><div class="sub">${esc(sub)}</div>${bits.length?`<div class="meta2">${bits.join(" · ")}</div>`:""}${g._why?`<div class="why">${esc(g._why)}</div>`:""}</div>
     <div class="rowacts">
-      <div class="pc">${esc(right)}</div>
+      <div class="pc"><span>${g.reviews ? abbrev(g.reviews)+" reviews" : "no reviews"}</span><span class="pk" data-app="${g.appid}" title="Most players at one time, ever (SteamCharts, since 2012)">${esc(peakText(g.appid))}</span></div>
       ${play}
-      <button class="tog ${excluded?"":"on"}" title="Include or exclude from your selection">${excluded?"＋ Add":"✓ Keep"}</button>
     </div>`;
-  const tog=li.querySelector(".tog");
-  li._setKept=(kept)=>{                           // shared by the row toggle and Keep all / Drop all
-    if(kept){ modeExcl().delete(g.key); li.classList.remove("excluded"); tog.textContent="✓ Keep"; tog.classList.add("on"); }
-    else    { modeExcl().add(g.key);    li.classList.add("excluded");    tog.textContent="＋ Add";  tog.classList.remove("on"); }
-  };
-  tog.onclick=()=>li._setKept(modeExcl().has(g.key));
+  li.querySelector(".rowacts").appendChild(own ? el("span","tog","") : wishBtn(g));
+  if(own) li.querySelector("span.tog").style.visibility="hidden";      // keeps the columns lined up
+  queuePeak(g.appid);
   return li;
 }
-/* "Keep all / Drop all" for one block of rows (collapsed rows included) */
-function setAllKept(root, kept){ root.querySelectorAll("li.tr").forEach(li=>li._setKept && li._setKept(kept)); }
-$("#btn-keep-every").onclick=()=>setAllKept($("#tier-blocks"), true);
-$("#btn-drop-every").onclick=()=>setAllKept($("#tier-blocks"), false);
-function bulkButtons(ul){
-  const box=el("span","bulk");
-  const mk=(label,kept)=>{ const b=el("button","btn-xs",label); b.title=kept?"Keep every game in this section":"Drop every game in this section";
-    b.onclick=()=>setAllKept(ul, kept); return b; };
-  box.append(mk("✓ Keep all",true), mk("Drop all",false));
-  return box;
-}
-/* Render every row of a block; rows past `limit` start collapsed behind Show all / Show fewer.
-   Collapsed rows are still real rows — they count toward Export, Pick one, Keep all / Drop all. */
-function fillRows(ul, list, limit, defaultExcl=false){
+/* Render every row of a block; rows past `limit` start collapsed behind Show all / Show fewer. */
+function fillRows(ul, list, limit){
   list.forEach((g,i)=>{
-    const li=gameLi(g, defaultExcl);
+    const li=gameLi(g);
     if(i>=limit){ li.classList.add("hide"); li.dataset.extra="1"; }
     ul.appendChild(li);
   });
@@ -1653,87 +1522,25 @@ function fillRows(ul, list, limit, defaultExcl=false){
     if(!open) b.scrollIntoView({block:"nearest"});
   };
 }
-function listBlock(color, title, list, limit, defaultExcl=false, empty="Nothing here."){
+function listBlock(color, title, list, limit, empty="Nothing here."){
   const w=el("div","card");
-  const head=el("div","tierhead",`<span class="dot" style="background:var(${color})"></span><h3>${esc(title)}</h3><span class="ct">${list.length}</span>`);
-  w.appendChild(head);
+  w.appendChild(el("div","tierhead",`<span class="dot" style="background:var(${color})"></span><h3>${esc(title)}</h3><span class="ct">${list.length}</span>`));
   const ul=el("ul","tracks");
-  if(list.length){ fillRows(ul, list, limit, defaultExcl); head.appendChild(bulkButtons(ul)); }
+  if(list.length) fillRows(ul, list, limit);
   else ul.appendChild(el("li","more muted small",esc(empty)));
   w.appendChild(ul);
   return w;
 }
-function tierBlock(tier, list, defaultExcl=false, hits=10){
-  const m=TIER_META[tier];
-  return listBlock(m.c, m.l(hits), list, 60, defaultExcl, "No games in this tier.");
-}
 function statCard(n,l){const s=el("div","stat");s.innerHTML=`<div class="n">${esc(n)}</div><div class="l">${esc(l)}</div>`;return s;}
 
-function renderResults({title,defaultName,all,tier1,hits}){
-  $("#result-title").textContent=title;
-  RESULT={tracks:[],excluded:modeExcl()};
-  const t2=all.filter(g=>g.tier===2), t3=all.filter(g=>g.tier===3), t4=all.filter(g=>g.tier===4);
-  const stats=$("#result-stats"); stats.innerHTML="";
-  stats.append(statCard(all.length,"games analyzed"), statCard(tier1.length,"hits removed"),
-    statCard(t2.length,"Tier 2"), statCard(t3.length+t4.length,"Tier 3–4"));
-  const fresh=all.length?Math.round((1-tier1.length/all.length)*100):100;
-  show("#freshness-wrap", true);
-  $("#gauge").style.setProperty("--p",fresh); $("#gauge-n").textContent=fresh;
-  $("#freshness-note").textContent=`How much of this catalog is NOT one of its ${tier1.length} most-reviewed games.`;
-  const blocks=$("#tier-blocks"); blocks.innerHTML="";
-  if(tier1.length) blocks.append(tierBlock(1,tier1,true,hits));
-  blocks.append(tierBlock(2,t2), tierBlock(3,t3));
-  if(t4.length) blocks.append(tierBlock(4,t4));
-  $("#save-name").value=defaultName;
-  show("#results",true); msg("#save-msg","");
-  if(_freshRender) $("#results").scrollIntoView({behavior:"smooth"});
-}
-
 /* ============================================================
-   Selection actions: Pick one (≈ Shuffle All), Export (≈ Save to Spotify), Inventory
-   Steam has no write API for wishlists or collections, so lists leave as text or CSV.
+   Wish List — your Steam wishlist plus the games you pick here
+   Steam's Web API can read a wishlist but not add to one (only the signed-in store can), so a
+   pick waits as "not on Steam yet" with a link to its store page. Refresh re-reads Steam and
+   drops the picks that arrived. Nothing here can remove a game from the Steam wishlist.
    ============================================================ */
-function pickOne(list, out){
-  if(!list.length){ msg(out,"Nothing selected. Use ✓ / ＋ to pick games first.","err"); return; }
-  const g=list[Math.floor(Math.random()*list.length)], own=ownedInfo(g.appid);
-  const go = own && !IS_MOBILE ? `<a href="steam://run/${g.appid}">▶ Play it now</a>` : `<a href="${storeUrl(g.appid)}" target="_blank" rel="noopener">Open the store page</a>`;
-  msg(out,`🎲 Out of ${list.length}: <b>${esc(g.name)}</b>${g.dev?.[0]?` by ${esc(g.dev[0])}`:""}. ${go}.`,"ok");
-}
-$("#btn-pick").onclick=()=>pickOne(selectedTracks(), "#save-msg");
-
-const listText = (name, list) => [name, "", ...list.map(g=>`${g.name}${g.dev?.[0]?` — ${g.dev[0]}`:""} — ${storeUrl(g.appid)}`)].join("\n");
-function toCSV(list){
-  const q=v=>{ v=v==null?"":String(v); return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v; };
-  const head=["appid","name","developer","year","reviews","percent_positive","price_usd","owned","hours","store_url"];
-  const rows=list.map(g=>{ const own=ownedInfo(g.appid);
-    return [g.appid, g.name, (g.dev||[])[0]||"", g.year||"", g.reviews??"", g.pct??"", g.free?0:(g.price!=null?(g.price/100).toFixed(2):""), own?"yes":"no", own?own.hours:"", storeUrl(g.appid)].map(q).join(","); });
-  return [head.join(","), ...rows].join("\r\n");
-}
-function download(filename, text){
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob(["﻿"+text],{type:"text/csv;charset=utf-8"}));
-  a.download=filename.replace(/[\\/:*?"<>|]+/g," ").trim()+".csv";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-}
-async function copyText(text, out, what){
-  try{ await navigator.clipboard.writeText(text); msg(out,`Copied ${what} to your clipboard.`,"ok"); }
-  catch(_){ msg(out,"Your browser blocked clipboard access. Use Download CSV instead.","err"); }
-}
-$("#btn-open-save").onclick = ()=>{ const p=$("#save-popup"); p.classList.toggle("hide"); if(!p.classList.contains("hide")) $("#save-name").focus(); };
-$("#btn-save-cancel").onclick = ()=>show("#save-popup",false);
-$("#btn-save-copy").onclick = ()=>{
-  const list=selectedTracks(); if(!list.length){ msg("#save-msg","Nothing selected to export. Use ✓ / ＋ to pick games.","err"); return; }
-  copyText(listText($("#save-name").value.trim()||"Tier2 Games list", list), "#save-msg", `${list.length} games`);
-};
-$("#btn-save-csv").onclick = ()=>{
-  const list=selectedTracks(); if(!list.length){ msg("#save-msg","Nothing selected to export. Use ✓ / ＋ to pick games.","err"); return; }
-  download($("#save-name").value.trim()||"Tier2 Games list", toCSV(list));
-  msg("#save-msg",`Downloaded ${list.length} games as CSV.`,"ok");
-};
-
-/* ---------- Inventory (staging cart) ----------
-   Persisted to localStorage so it survives reloads; only "Clear all" (or removing rows) empties it. */
+let STEAM_WISH=new Map();                        // appid -> {priority, added}
+let _wishNote="";
 function loadInventory(){
   try{
     const a=JSON.parse(localStorage.getItem(LS.inventory));
@@ -1742,44 +1549,91 @@ function loadInventory(){
 }
 function saveInventory(){
   try{ localStorage.setItem(LS.inventory, JSON.stringify(inventory)); }
-  catch(e){ msg("#inv-msg",`Couldn't save the inventory in this browser (${e.name}) — it will be lost on reload.`,"err"); }
+  catch(e){ msg("#inv-msg",`Couldn't save your picks in this browser (${e.name}) — they will be lost on reload.`,"err"); }
 }
-let inventory=loadInventory();
+let inventory=loadInventory();                   // picks not on Steam yet
 const invEntry = g => ({appid:g.appid, name:g.name, dev:g.dev||[], year:g.year||0, reviews:g.reviews??null, pct:g.pct??null, price:g.price??null, free:!!g.free, art:g.art||""});
-function updateInvBtn(){ $("#btn-inv").textContent = `Inventory (${inventory.length})`; }
-function renderInventory(){
-  const box=$("#inv-list"); box.innerHTML="";
-  if(!inventory.length){ box.innerHTML='<div class="it muted">Empty. Use "Add to Inventory" on any result.</div>'; return; }
-  inventory.forEach((g,i)=>{
-    const own=ownedInfo(g.appid);
-    const it=el("div","it",`${g.art?`<img class="plimg" src="${esc(g.art)}" alt="" loading="lazy">`:""}<div class="meta"><div class="title"><a href="${storeUrl(g.appid)}" target="_blank" rel="noopener" style="color:inherit">${esc(g.name)}</a></div><div class="sub">${esc([(g.dev||[])[0], g.year||"", own?`owned · ${fmtHours(own.hours)}`:""].filter(Boolean).join(" · "))}</div></div><b style="cursor:pointer;color:var(--muted)" title="Remove">×</b>`);
-    it.querySelector("b").onclick=()=>{ inventory.splice(i,1); saveInventory(); renderInventory(); updateInvBtn(); };
-    box.appendChild(it);
-  });
+const wishState = appid => STEAM_WISH.has(appid) ? "steam" : inventory.some(g=>g.appid===appid) ? "picked" : "";
+function updateInvBtn(){ $("#btn-inv").textContent = `Wish List (${STEAM_WISH.size+inventory.length})`; }
+
+async function loadSteamWishlist(){
+  if(!LIB){ STEAM_WISH=new Map(); return; }
+  try{
+    const j=await steamApi("IWishlistService/GetWishlist/v1",{steamid:LIB.steamid});
+    STEAM_WISH=new Map((j?.response?.items||[]).map(i=>[i.appid,{priority:i.priority||0, added:i.date_added||0}]));
+    _wishNote = STEAM_WISH.size ? "" : "Steam shows no wishlist for this profile. If you have one, set Game details to Public (Steam → Edit Profile → Privacy Settings).";
+  }catch(e){ _wishNote=`Couldn't read your Steam wishlist (${e.message==="RL_STOP"?rlMessage():e.message.split("\n")[0]}).`; }
+  const n=inventory.length;                      // picks that reached Steam, or that you bought, are done
+  inventory=inventory.filter(g=>!STEAM_WISH.has(g.appid) && !ownedInfo(g.appid));
+  if(inventory.length!==n) saveInventory();
+  updateInvBtn(); paintWishButtons();
+  return n-inventory.length;
+}
+
+/* Row button: ＋ Wish List → ✓ Wish List (picked here) → ✓ On Steam (already on the Steam wishlist) */
+function paintWish(b){
+  const st=wishState(+b.dataset.wish);
+  b.classList.toggle("on", !!st);
+  b.textContent = st==="steam" ? "✓ On Steam" : st==="picked" ? "✓ Wish List" : "＋ Wish List";
+  b.title = st==="steam" ? "Already on your Steam wishlist" : st==="picked" ? "Picked for your Wish List — click to remove" : "Add to your Wish List";
+}
+function paintWishButtons(){ document.querySelectorAll("button[data-wish]").forEach(paintWish); }
+function wishBtn(g){
+  const b=el("button","tog"); b.dataset.wish=g.appid; paintWish(b);
+  b.onclick=()=>{
+    const st=wishState(g.appid);
+    if(st==="steam") return;
+    if(st==="picked") inventory=inventory.filter(x=>x.appid!==g.appid); else inventory.push(invEntry(g));
+    saveInventory(); updateInvBtn(); paintWishButtons();
+    if(!$("#inventory-panel").classList.contains("hide")) renderInventory();
+  };
+  return b;
+}
+
+let _invDraw=0;
+async function renderInventory(){
+  const box=$("#inv-list"), draw=++_invDraw; box.innerHTML="";
+  $("#inv-summary").textContent = LIB ? `(${STEAM_WISH.size} on Steam · ${inventory.length} picked here, not on Steam yet)`
+                                      : `(${inventory.length} picked here · connect Steam to merge with your Steam wishlist)`;
+  msg("#inv-msg", LIB && _wishNote ? esc(_wishNote) : "", "err");
+  const row=(g, extra, right)=>el("div","it",`${g.art?`<img class="plimg" src="${esc(g.art)}" alt="" loading="lazy">`:""}<div class="meta"><div class="title"><a href="${storeUrl(g.appid)}" target="_blank" rel="noopener" style="color:inherit">${esc(g.name)}</a></div><div class="sub">${esc([(g.dev||[])[0], g.year||"", g.reviews?abbrev(g.reviews)+" reviews":"", extra].filter(Boolean).join(" · "))}</div></div>${right}`);
+  if(!inventory.length && !STEAM_WISH.size){ box.innerHTML='<div class="it muted">Empty. Use ＋ Wish List on any result.</div>'; return; }
+  if(inventory.length){
+    box.appendChild(el("div","hd",`Not on Steam yet (${inventory.length})`));
+    inventory.forEach(g=>{
+      const it=row(g, "", `<a class="btn-xs" href="${storeUrl(g.appid)}" target="_blank" rel="noopener" style="text-decoration:none;white-space:nowrap">Add on Steam ↗</a><b style="cursor:pointer;color:var(--muted)" title="Remove this pick">×</b>`);
+      it.querySelector("b").onclick=()=>{ inventory=inventory.filter(x=>x.appid!==g.appid); saveInventory(); updateInvBtn(); paintWishButtons(); renderInventory(); };
+      box.appendChild(it);
+    });
+  }
+  if(!STEAM_WISH.size) return;
+  box.appendChild(el("div","hd",`On your Steam wishlist (${STEAM_WISH.size})`));
+  const wait=el("div","it muted",'<span class="spin"></span> Loading names…'); box.appendChild(wait);
+  // Steam's own order: ranked games first (priority 1, 2, 3…), then unranked by date added
+  const ids=[...STEAM_WISH.entries()].sort((a,b)=>((a[1].priority||1e9)-(b[1].priority||1e9)) || b[1].added-a[1].added).map(e=>e[0]);
+  try{ await getItems(ids); }catch(_){}
+  if(draw!==_invDraw) return;
+  wait.remove();
+  for(const a of ids){
+    const g=itemCache.get(a) || {appid:a, name:`App ${a}`};
+    const t=STEAM_WISH.get(a).added;
+    box.appendChild(row(g, t?`added ${new Date(t*1000).toLocaleDateString(undefined,{year:"numeric",month:"short"})}`:"", `<span class="small" style="color:var(--good);white-space:nowrap">✓ on Steam</span>`));
+  }
 }
 updateInvBtn();
-$("#btn-inv").onclick=()=>{ renderInventory(); $("#inventory-panel").classList.toggle("hide"); };
-$("#btn-add-inv").onclick=()=>{
-  const list = selectedTracks();
-  if(!list.length){ msg("#save-msg","Nothing selected. Use ✓ / ＋ to pick games first.","err"); return; }
-  let added=0; const have=new Set(inventory.map(g=>g.appid));
-  for(const g of list){ if(have.has(g.appid)) continue; have.add(g.appid); inventory.push(invEntry(g)); added++; }
-  saveInventory(); updateInvBtn(); renderInventory();
-  msg("#save-msg",`Added ${added} game(s) to inventory (${inventory.length} total). Open Inventory up top to export it.`,"ok");
+$("#btn-inv").onclick=()=>{ const p=$("#inventory-panel"); p.classList.toggle("hide"); if(!p.classList.contains("hide")) renderInventory(); };
+$("#btn-inv-refresh").onclick=async()=>{
+  if(!LIB){ msg("#inv-msg","Connect your Steam library first (Keys) — then Tier2 can read your Steam wishlist.","err"); return; }
+  const b=$("#btn-inv-refresh"); b.disabled=true;
+  const moved=await loadSteamWishlist();
+  b.disabled=false;
+  await renderInventory();
+  if(!_wishNote) msg("#inv-msg", moved ? `${moved} pick${moved>1?"s":""} found on Steam and moved over. ${inventory.length} still to add.` : `Up to date: ${STEAM_WISH.size} on Steam, ${inventory.length} still to add.`, "ok");
 };
 $("#btn-inv-clear").onclick=()=>{
-  if(!inventory.length){ msg("#inv-msg","Inventory is already empty.","ok"); return; }
-  if(!confirm(`Clear all ${inventory.length} games from your inventory? This can't be undone.`)) return;
-  inventory=[]; saveInventory(); updateInvBtn(); renderInventory(); msg("#inv-msg","Cleared.","ok");
-};
-$("#btn-inv-copy").onclick=()=>{
-  if(!inventory.length){ msg("#inv-msg","Inventory is empty.","err"); return; }
-  copyText(listText($("#inv-name").value.trim()||"Tier2 Games list", inventory), "#inv-msg", `${inventory.length} games`);
-};
-$("#btn-inv-csv").onclick=()=>{
-  if(!inventory.length){ msg("#inv-msg","Inventory is empty.","err"); return; }
-  download($("#inv-name").value.trim()||"Tier2 Games list", toCSV(inventory));
-  msg("#inv-msg",`Downloaded ${inventory.length} games as CSV. Inventory kept — Clear all when you're done.`,"ok");
+  if(!inventory.length){ msg("#inv-msg","You have no picks waiting. Your Steam wishlist isn't touched by this button.","ok"); return; }
+  if(!confirm(`Remove all ${inventory.length} picks that aren't on Steam yet? Your Steam wishlist is not affected.`)) return;
+  inventory=[]; saveInventory(); updateInvBtn(); paintWishButtons(); renderInventory();
 };
 
 /* ---------- debug log buttons ---------- */
@@ -1791,20 +1645,16 @@ document.getElementById("dbg-copy").onclick=async()=>{
 };
 
 /* ============================================================
-   Sommelier — learn taste from playtime (+ Cellar), pour tastings, keep, build a Cellar
-   Storage: everything in localStorage (Steam has no list API to write a Cellar to):
-            cellar games, seen keys, and the taste it learned
+   Sommelier — learn taste from playtime and your Wish List, pour tastings
+   Storage (localStorage): what was poured already, and the chosen taste source.
    ============================================================ */
 const SOMM_LS = "tier2s_sommelier";
 let somm = loadSomm();
 function loadSomm(){ try{ return JSON.parse(localStorage.getItem(SOMM_LS)) || {}; }catch(_){ return {}; } }
 function saveSomm(){ try{ localStorage.setItem(SOMM_LS, JSON.stringify(somm)); }catch(_){} }
-function sommInit(){
-  somm.seen   = somm.seen   || [];       // appids poured already (avoid repeats)
-  somm.cellar = somm.cellar || [];       // kept games: invEntry shape
-  somm.src    = somm.src    || "top";
-}
-sommInit();
+somm.seen = somm.seen || [];                      // appids poured already (avoid repeats)
+somm.src  = ["top","recent","wish"].includes(somm.src) ? somm.src : "top";
+delete somm.cellar;                               // pre-s4 builds kept a separate Cellar; the Wish List replaced it
 $("#somm-src").value=somm.src;
 $("#somm-src").addEventListener("change",()=>{ somm.src=$("#somm-src").value; saveSomm(); renderSommProfile(); });
 
@@ -1816,7 +1666,7 @@ let _sommTaste=null;
 function renderSommProfile(){
   const t=$("#somm-profile");
   const top=_sommTaste ? Object.entries(_sommTaste.tags).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id])=>tagName(+id)).filter(Boolean) : [];
-  const src = somm.src==="cellar" ? "your Cellar" : !LIB ? "your Cellar (no library loaded)" : somm.src==="recent" ? "what you've played lately" : "your most-played games";
+  const src = somm.src==="wish" ? "your Wish List" : !LIB ? "your Wish List (no library loaded)" : somm.src==="recent" ? "what you've played lately, plus your Wish List" : "your most-played games, plus your Wish List";
   t.innerHTML = (top.length ? `Taste: ${esc(top.join(", "))} · ` : `Learns from ${src} when you pour. `)
     + `<a href="#" id="somm-reset">reset tasting memory</a> (${somm.seen.length} poured)`;
   const r=$("#somm-reset");
@@ -1824,32 +1674,25 @@ function renderSommProfile(){
     somm.seen=[]; _sommTaste=null; saveSomm();
     renderSommProfile(); msg("#somm-msg","Tasting memory cleared — the next pour can repeat earlier games.","ok");
   };
-  renderCellar();
-}
-function renderCellar(){
-  const box=$("#somm-cellar"); box.innerHTML="";
-  $("#somm-cellar-ct").textContent=`(${somm.cellar.length})`;
-  if(!somm.cellar.length){ box.innerHTML='<div class="it muted">Empty. Keep games from a tasting with ✓, then Add to Cellar.</div>'; return; }
-  somm.cellar.forEach((g,i)=>{
-    const it=el("div","it",`${g.art?`<img class="plimg" src="${esc(g.art)}" alt="" loading="lazy">`:""}<div class="meta"><div class="title"><a href="${storeUrl(g.appid)}" target="_blank" rel="noopener" style="color:inherit">${esc(g.name)}</a></div><div class="sub">${esc([(g.dev||[])[0], g.year||""].filter(Boolean).join(" · "))}</div></div><b style="cursor:pointer;color:var(--muted)" title="Remove from Cellar">×</b>`);
-    it.querySelector("b").onclick=()=>{ somm.cellar.splice(i,1); saveSomm(); renderCellar(); };
-    box.appendChild(it);
-  });
 }
 
-/* Taste seeds: playtime-weighted owned games (by source), plus every Cellar game at weight 2. */
+/* Taste seeds: playtime-weighted owned games (by source), plus Wish List games at weight 2 —
+   your picks here and the 30 most recently added on Steam. */
 async function sommSeeds(){
-  const entries=[];
-  if(LIB && somm.src!=="cellar"){
+  const entries=[], seen=new Set();
+  if(LIB && somm.src!=="wish"){
     const all=[...LIB.games.values()];
     const pick = somm.src==="recent"
       ? [...all.filter(g=>g.recent>0).sort((a,b)=>b.recent-a.recent).slice(0,15), ...all.sort((a,b)=>b.hours-a.hours).slice(0,15)]
       : all.sort((a,b)=>b.hours-a.hours).slice(0,40);
-    const seen=new Set();
     for(const o of pick){ if(seen.has(o.appid) || o.hours<1) continue; seen.add(o.appid);
       entries.push({appid:o.appid, name:o.name, w:Math.log1p(somm.src==="recent" && o.recent ? o.recent*10 : o.hours), hours:o.hours}); }
   }
-  for(const c of somm.cellar) entries.push({appid:c.appid, name:c.name, w:2, hours:5});
+  const wish=[...inventory.map(g=>g.appid), ...[...STEAM_WISH.entries()].sort((a,b)=>b[1].added-a[1].added).slice(0,30).map(e=>e[0])];
+  if(wish.length){
+    await getItems(wish);
+    for(const a of wish){ const g=itemCache.get(a); if(!g || seen.has(a)) continue; seen.add(a); entries.push({appid:a, name:g.name, w:2, hours:5}); }
+  }
   return entries;
 }
 function weightedPick(arr, n){
@@ -1864,21 +1707,16 @@ function weightedPick(arr, n){
 }
 
 let _tasting=[];
-function sommExcl(){ return EXCL["somm"] || (EXCL["somm"]=new Set()); }
-function sommKept(){ const ex=sommExcl(); return _tasting.filter(g=>!ex.has(g.key||selKey(g))); }
-
-$("#btn-somm-pour").onclick = pourTasting;
-$("#btn-somm-pour2").onclick = pourTasting;
 async function pourTasting(){
   resetRL(); msg("#somm-msg",""); setProgress(0.03,"Learning your taste…");
   try{
     const entries=await sommSeeds();
-    if(!entries.length){ setProgress(1); msg("#somm-msg", LIB ? "Nothing to learn from yet — play something, or add games to your Cellar." : "Connect your Steam library (Keys) or add games to your Cellar so I can learn your taste.","err"); return; }
+    if(!entries.length){ setProgress(1); msg("#somm-msg", LIB ? "Nothing to learn from yet — play something, or add games to your Wish List." : "Connect your Steam library (Keys) or add games to your Wish List so I can learn your taste.","err"); return; }
     await getItems(entries.map(e=>e.appid), p=>setProgress(0.03+p*0.2,"Learning your taste…"));
     _sommTaste=buildTaste(entries.map(e=>({g:itemCache.get(e.appid), hours:e.hours})));
     renderSommProfile();
     const ceiling = SOMM_OBS[parseInt($("#somm-obs").value,10)] ?? 25000;
-    const f=filterFns(), exclude=new Set([...somm.seen, ...somm.cellar.map(c=>c.appid), ...entries.map(e=>e.appid)]);
+    const f=filterFns(), exclude=new Set([...somm.seen, ...STEAM_WISH.keys(), ...inventory.map(g=>g.appid), ...entries.map(e=>e.appid)]);
     const seedsNow=weightedPick(entries, 5).map(e=>({appid:e.appid, name:e.name}));
     const pool=(await similarPool(seedsNow,(p,n)=>setProgress(0.25+p*0.3,`Tasting around ${n}…`))).filter(e=>!exclude.has(e.appid)).slice(0,160);
     setProgress(0.58,"Selecting…");
@@ -1895,9 +1733,9 @@ async function pourTasting(){
       picks.push({...c.g, _why:`${likeWhy(c.e)} · ${fitScore(c.g,_sommTaste)}% fit`});
       if(picks.length>=10) break;
     }
+    if(!picks.length){ setProgress(1); msg("#somm-msg","Couldn't pour a tasting — slide toward bigger names, loosen Filters, or reset tasting memory.","err"); return; }
+    _tasting=await sortByPop(picks);
     setProgress(1);
-    if(!picks.length){ msg("#somm-msg","Couldn't pour a tasting — slide toward bigger names, loosen Filters, or reset tasting memory.","err"); return; }
-    _tasting=picks;
     picks.forEach(p=>somm.seen.push(p.appid));
     if(somm.seen.length>1500) somm.seen=somm.seen.slice(-1200);
     saveSomm(); renderSommProfile();
@@ -1907,30 +1745,14 @@ async function pourTasting(){
 }
 
 function renderTastingRows(){
-  EXCL["somm"]=new Set(); _freshRender=true;
-  RESULT={tracks:[],excluded:EXCL["somm"]};
   const box=$("#somm-tasting"); box.innerHTML="";
-  const head=el("div","tierhead",`<span class="dot" style="background:var(--t2)"></span><h3>This tasting</h3><span class="ct">${_tasting.length}</span>`);
-  box.appendChild(head);
+  box.appendChild(el("div","tierhead",`<span class="dot" style="background:var(--t2)"></span><h3>This tasting</h3><span class="ct">${_tasting.length}</span>`));
   const ul=el("ul","tracks"); _tasting.forEach(g=>ul.appendChild(gameLi(g))); box.appendChild(ul);
-  head.appendChild(bulkButtons(ul));
   show("#somm-actions", true);
 }
 
-$("#btn-somm-pick").onclick = ()=>pickOne(sommKept(), "#somm-msg");
-$("#btn-somm-cellar").onclick = ()=>{
-  const have=new Set(somm.cellar.map(c=>c.appid));
-  const keep=sommKept().filter(g=>!have.has(g.appid));
-  if(!keep.length){ msg("#somm-msg","Nothing new to add — keep a game with ✓ first, or it's already in your Cellar.","err"); return; }
-  keep.forEach(g=>somm.cellar.push(invEntry(g)));
-  saveSomm(); renderCellar();
-  $("#somm-cellar-wrap").open=true;
-  msg("#somm-msg",`Added ${keep.length} to your Cellar (${somm.cellar.length} total). Cellar games steer future pours.`,"ok");
-};
-
 /* One heavy run at a time. Handlers that call these by name at click time pick up the
    wrapped version; the ones that stored a direct reference are re-pointed here. */
-runDev          = exclusive(runDev);
 analyzeLibrary  = exclusive(analyzeLibrary);
 runDiscover     = exclusive(runDiscover);
 runMix          = exclusive(runMix);
@@ -1949,7 +1771,7 @@ $("#btn-somm-pour").onclick = $("#btn-somm-pour2").onclick = ()=>pourTasting();
     try{ await loadLibrary(); setWho(); }
     catch(e){
       LIB=null; setWho();
-      msg("#app-msg",`Couldn't load your Steam library (${e.message==="RL_STOP"?rlMessage():e.message.split("\n")[0]}). Fix it under Keys — the Developer, Discover and Mix tabs still work.`,"err");
+      msg("#app-msg",`Couldn't load your Steam library (${e.message==="RL_STOP"?rlMessage():e.message.split("\n")[0]}). Fix it under Keys — the Discover and Genre tabs still work.`,"err");
     }
   } else if(localStorage.getItem(LS.guest)){
     setView(true); setWho();

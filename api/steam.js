@@ -11,6 +11,7 @@
    GET /api/steam?op=morelike&appid=457140                                  "More like this", parsed
    GET /api/steam?op=suggest&term=factorio                                  store name search
    GET /api/steam?op=query&tags=1716,1662&start=0&count=1000&sort=30         every game with those tags
+   GET /api/steam?op=peaks&appids=960690,1404850                            all-time peak players (SteamCharts)
    Runs on Vercel (Node runtime) and under dev-server.mjs locally — plain req/res only.
    ============================================================ */
 
@@ -19,7 +20,7 @@ const API_METHODS = {                 // method -> needs the user's key
   "ISteamUser/GetPlayerSummaries/v2": true,
   "IPlayerService/GetOwnedGames/v1": true,
   "IPlayerService/GetRecentlyPlayedGames/v1": true,
-  "IWishlistService/GetWishlist/v1": false,
+  "IWishlistService/GetWishlist/v1": true,     // public data, but keyed so it's never CDN-cached: Refresh must be live
   "IStoreBrowseService/GetItems/v1": false,
   "IStoreService/GetTagList/v1": false,
 };
@@ -37,7 +38,8 @@ export default async function handler(req, res) {
       case "morelike": return await moreLike(q, res);
       case "suggest":  return await suggest(q, res);
       case "query":    return await storeQuery(q, res);
-      default:         return send(res, 400, { error: `Unknown op "${q.get("op") || ""}". Use api, search, morelike, suggest or query.` });
+      case "peaks":    return await peaks(q, res);
+      default:         return send(res, 400, { error: `Unknown op "${q.get("op") || ""}". Use api, search, morelike, suggest, query or peaks.` });
     }
   } catch (e) {
     const timeout = e.name === "TimeoutError" || e.name === "AbortError";
@@ -182,6 +184,28 @@ async function storeQuery(q, res) {
       year: yearOf(rel.original_release_date || rel.original_steam_release_date || rel.steam_release_date) };
   });
   return send(res, 200, { total: j.metadata?.total_matching_records || 0, start, sort, items }, `public, s-maxage=${6 * 3600}`);
+}
+
+/* ---------- All-time peak players (SteamCharts) ----------
+   Steam's API only reports players right now, so the lifetime peak comes from SteamCharts'
+   public app page: one small page per game, fetched a few at a time. SteamCharts has tracked
+   since mid-2012 and skips games nobody plays, so a game can come back null (no data). */
+async function peaks(q, res) {
+  const ids = [...new Set((q.get("appids") || "").split(",").map(Number).filter(n => Number.isInteger(n) && n > 0))].slice(0, 30);
+  if (!ids.length) return send(res, 400, { error: "peaks needs appids (comma-separated)." });
+  const out = {};
+  const one = async id => {
+    try {
+      const r = await fetch(`https://steamcharts.com/app/${id}`, { headers: { "User-Agent": UA, Accept: "text/html" }, signal: AbortSignal.timeout(8000) });
+      if (r.status === 404) { out[id] = 0; return; }             // not tracked
+      if (!r.ok) return;                                         // unknown: left out, the page retries later
+      const m = (await r.text()).match(/<span class="num">\s*([\d,]+)\s*<\/span>\s*<br>\s*all-time peak/);
+      out[id] = m ? +m[1].replace(/,/g, "") : 0;
+    } catch (_) { /* timeout: left out */ }
+  };
+  const queue = [...ids];
+  await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await one(queue.shift()); }));
+  return send(res, 200, { peaks: out }, `public, s-maxage=${DAY}`);
 }
 
 /* ---------- Store name search (seed pickers, developer lookup) ---------- */
