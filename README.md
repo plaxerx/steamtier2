@@ -38,7 +38,7 @@ Tier2 reads your Steam wishlist when your library loads. Steam's Web API can't a
 
 ## Filters
 
-Filters live above the tabs and apply to every result on every tab.
+Filters live above the tabs and apply to every result on every tab, with one exception: in Library, **New Games to Recommend** beats the % positive filter. Games that pass come first; if there aren't enough, the list is filled with games that fail only that test, and their percentage is shown in yellow.
 
 - Hide games you already own and games already on your Steam wishlist (both on by default), Early Access, free-to-play, and adult-only games.
 - Minimum share of positive reviews, and a price cap in USD.

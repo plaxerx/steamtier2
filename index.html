@@ -13,7 +13,7 @@
 <style>
   :root{
     --bg:#0a0a0c; --panel:#141418; --panel-2:#1c1c22; --line:#2a2a33;
-    --txt:#f4f4f6; --muted:#9a9aa6; --accent:#66c0f4; --accent-dim:#3d8fc2; --good:#a4d007;
+    --txt:#f4f4f6; --muted:#9a9aa6; --accent:#66c0f4; --accent-dim:#3d8fc2; --good:#a4d007; --warn:#f2c94c;
     --t1:#ff5c7a; --t2:#66c0f4; --t3:#b48cff; --t4:#7a7a86;
     --radius:14px; --maxw:880px;
   }
@@ -74,6 +74,7 @@
   li.tr .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   li.tr .meta2{font-size:11px;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   li.tr .meta2 .off{color:var(--good);font-style:normal;font-weight:700}
+  li.tr .meta2 .low{color:var(--warn);font-style:normal;font-weight:700}
   li.tr .why{font-size:11px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   li.tr .pc{width:118px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);line-height:1.35}
   li.tr .pc span{display:block;white-space:nowrap}
@@ -352,7 +353,7 @@
         <div><label class="lbl">New Games to Recommend</label><input id="lib-new-n" type="number" value="20" min="1" max="60"></div>
       </div>
       <button class="btn-primary" id="btn-lib-go" style="margin-top:14px;width:100%">Analyze Library</button>
-      <div class="small muted" style="margin-top:8px">Backlog worth a real try: games you own but barely played, picked by how well they fit what you actually play. Recommended new games are ones you don't own: from the developers you play most, from the publishers you play most, or anything similar to what you play. Nothing here changes your Steam library.</div>
+      <div class="small muted" style="margin-top:8px">Backlog worth a real try: games you own but barely played, picked by how well they fit what you actually play. Recommended new games are ones you don't own: from the developers you play most, from the publishers you play most, or anything similar to what you play. New Games to Recommend beats the % positive filter: if too few games pass it, the list is filled with ones that don't, and their percentage is shown in yellow. Nothing here changes your Steam library.</div>
     </div>
 
     <!-- Mix: the "next tier" of a tag and/or decade -->
@@ -482,7 +483,7 @@
    Review count is the popularity signal — Steam's stand-in for Last.fm playcount.
    ============================================================ */
 
-const BUILD = "s4 · 2026-12-07 · library rework, wish list, peak players";
+const BUILD = "s5 · 2026-12-07 · library count beats the % positive filter";
 
 const PROXY = "/api/steam";
 const LS = {
@@ -754,14 +755,15 @@ function filterState(){
   return _fs;
 }
 function invalidateFilters(){ _fs=null; }
-/* Why a game fails the Filters card ("" = passes). opts.allowOwned: Library's backlog is owned by definition. */
+/* Why a game fails the Filters card ("" = passes). opts.allowOwned: Library's backlog is owned by definition.
+   opts.anyPct: skip the % positive test (Library fills its new-games count with these, shown in yellow). */
 function filterReason(g, F=filterState(), opts={}){
   if(!opts.allowOwned && F.owned && ownedInfo(g.appid)) return "You own it";
   if(F.wish && STEAM_WISH.has(g.appid)) return "On your Steam wishlist";
   if(F.early && g.early) return "Early Access";
   if(F.f2p && g.free) return "Free to play";
   if(F.adult && (g.adult || ADULT_TAGS.some(t=>g.tagNames?.has(t)))) return "Adult content";
-  if(F.minPct && g.pct!=null && g.pct<F.minPct) return `${g.pct}% positive`;
+  if(!opts.anyPct && F.minPct && g.pct!=null && g.pct<F.minPct) return `${g.pct}% positive`;
   if(F.maxPrice!=null && g.price!=null && g.price/100>F.maxPrice) return `Over $${F.maxPrice}`;
   if(F.devs.size && [...(g.dev||[]),...(g.pub||[])].some(d=>F.devs.has(d.toLowerCase()))) return "Blacklisted developer";
   if(F.tags.size){ for(const t of (g.tagNames||[])) if(F.tags.has(t.toLowerCase())) return `Tagged ${t}`; }
@@ -1085,7 +1087,8 @@ async function analyzeLibrary(){
     if(rows.some(r=>r.o.hours<O.thr && !r.g)) notes.push("some barely played games have no store page any more and were skipped");
 
     // Recommended new games: ones you don't own, by the chosen restriction
-    const f=filterFns(), taken=new Set(LIB.games.keys());
+    // The count wins over the % positive filter: games that pass come first, then ones that fail only that test.
+    const f=filterFns(), fAny=filterFns({anyPct:true}), taken=new Set(LIB.games.keys());
     let fresh=[];
     if(O.restrict==="none"){
       // anything similar to your most-played games (one seed per developer)
@@ -1094,12 +1097,16 @@ async function analyzeLibrary(){
       const pool=(await similarPool(seeds,(p,n)=>setProgress(0.36+p*0.4,`Finding games like ${n}…`))).filter(e=>!taken.has(e.appid)).slice(0,200);
       setProgress(0.8,"Checking suggestions…");
       await getItems(pool.map(e=>e.appid));
+      const low=[];
       for(const e of pool){
         const g=itemCache.get(e.appid);
-        if(!isGame(g) || !f(g) || g.reviews<MIN_REVIEWS) continue;
-        fresh.push({...g, _why:`${likeWhy(e)} · ${fitScore(g,taste)}% fit`});
+        if(!isGame(g) || !fAny(g) || g.reviews<MIN_REVIEWS) continue;
+        const row={...g, _why:`${likeWhy(e)} · ${fitScore(g,taste)}% fit`};
+        if(!f(g)){ low.push(row); continue; }
+        fresh.push(row);
         if(fresh.length>=O.newN) break;
       }
+      fresh.push(...low.slice(0, O.newN-fresh.length));
       if(!fresh.length && seeds.length) notes.push("no similar games passed your filters");
     } else {
       // deeper cuts (below each studio's hits) from the developers or publishers you play most
@@ -1111,16 +1118,19 @@ async function analyzeLibrary(){
         setProgress(0.36+i/studios.length*0.5, `Digging into ${name}…`);
         let games; try{ games=(await getItems(await catalogOf(name, role))).filter(isGame).sort((a,b)=>b.reviews-a.reviews); }catch(e){ if(e.message==="RL_STOP") break; continue; }
         const hits=new Set(games.slice(0,hitCount(games.length)).map(g=>g.appid));
-        games.filter(g=>!taken.has(g.appid) && !hits.has(g.appid) && f(g)).slice(0,per).forEach(g=>{
+        const ok=games.filter(g=>!taken.has(g.appid) && !hits.has(g.appid) && fAny(g));
+        [...ok.filter(f), ...ok.filter(g=>!f(g))].slice(0,per).forEach(g=>{
           taken.add(g.appid); const fit=fitScore(g,taste);
-          cands.push({...g, _fit:fit, _why:`${name} · you've played ${fmtHours(h)} of their games · ${fit}% fit`});
+          cands.push({...g, _fit:fit, _low:!f(g), _why:`${name} · you've played ${fmtHours(h)} of their games · ${fit}% fit`});
         });
       }
-      fresh=cands.sort((a,b)=>b._fit-a._fit).slice(0,O.newN);
+      fresh=cands.sort((a,b)=>a._low-b._low || b._fit-a._fit).slice(0,O.newN);
       if(!studios.length) notes.push(`none of your ${who} has 10 hours of playtime yet — try No Restrictions`);
       else if(!fresh.length) notes.push(`you own everything from your top ${who}, or Filters removed the rest`);
     }
 
+    const lowN=fresh.filter(g=>!f(g)).length;
+    if(lowN) notes.push(`${lowN} of the new games ${lowN===1?"is":"are"} under your ${filterState().minPct}% positive filter, kept to reach your count — the percentage is shown in yellow`);
     setProgress(0.95,"Sorting…");
     backlog=await sortByPop(backlog); fresh=await sortByPop(fresh);
     setProgress(1);
@@ -1489,7 +1499,8 @@ function gameLi(g){
   const li=el("li","tr");
   const own=ownedInfo(g.appid);
   const sub=[(g.dev||[])[0], g.year||""].filter(Boolean).join(" · ");
-  const bits=[g.reviews&&g.pct!=null?esc(`${g.pct}% positive`):"", priceText(g), g.early?"Early Access":"", own?esc(`Owned · ${fmtHours(own.hours)}`):""].filter(Boolean);
+  const minPct=filterState().minPct, low=minPct && g.pct<minPct;      // only Library's new games can get here below the filter
+  const bits=[g.reviews&&g.pct!=null?(low?`<span class="low" title="Under your ${minPct}% positive filter">${g.pct}% positive</span>`:esc(`${g.pct}% positive`)):"", priceText(g), g.early?"Early Access":"", own?esc(`Owned · ${fmtHours(own.hours)}`):""].filter(Boolean);
   const play = own && !IS_MOBILE
     ? `<a class="btn-play" href="steam://run/${g.appid}" title="Launch in Steam"><span class="ico">▶</span><span>Play</span></a>`
     : `<a class="btn-play store" href="${storeUrl(g.appid)}" target="_blank" rel="noopener" title="Open the Steam store page">Store Page</a>`;
